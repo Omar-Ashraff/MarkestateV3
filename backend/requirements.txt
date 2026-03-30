@@ -1,0 +1,20 @@
+# Core LLM
+groq>=0.9.0
+instructor>=1.3.0
+python-dotenv>=1.0.0
+
+# Pydantic (structured outputs)
+pydantic>=2.5.0
+
+# Traditional ML (clustering)
+scikit-learn>=1.4.0
+pandas>=2.1.0
+numpy>=1.26.0
+
+# RAG (vector search) — local TF-IDF by default
+# Upgrade path: uncomment below for dense embeddings (requires internet + disk space)
+# sentence-transformers>=2.6.0
+# faiss-cpu>=1.7.4
+
+# Optional: Kaggle dataset fetching
+# kaggle>=1.6.0
