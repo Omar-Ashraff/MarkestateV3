@@ -98,3 +98,15 @@ class Orchestrator:
         notify("visualization", "Dashboard data ready.")
 
         return result
+
+if __name__ == "__main__":
+    # Quick test
+    orchestrator = Orchestrator()
+    with open("backend/data/sample_units.csv", "rb") as f:
+        result = orchestrator.run(f.read(), "backend/data/sample_units.csv")
+
+    # add to file for testing
+    import json
+    with open("backend/data/orchestrator_output.json", "w") as f:
+        json.dump(result, f, indent=2)
+    
