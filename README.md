@@ -6,6 +6,41 @@
 
 ## Project Structure
 
+```
+markestate_full/
+├── backend/
+│   ├── agents/
+│   │   ├── __init__.py
+│   │   ├── ingestion_agent.py       # Layer 1: CSV/Excel parsing & feature engineering
+│   │   ├── clustering_agent.py      # Layer 2: K-Means, silhouette scoring
+│   │   ├── persona_agent.py         # Layer 2: LLM buyer persona generation
+│   │   ├── channel_agent.py         # Layer 3: Market research & channel budgets
+│   │   ├── strategy_agent.py        # Layer 3: Ad copy & messaging strategy
+│   │   ├── campaign_agent.py        # Layer 4: Week-by-week campaign planning
+│   │   ├── analytics_agent.py       # Layer 4: ROI, revenue & conversion forecasting
+│   │   └── visualization_agent.py   # Chart-ready data for the frontend
+│   ├── orchestrator.py              # Coordinates all 8 agents in sequence
+│   ├── main.py                      # FastAPI app (CORS, /pipeline/*, /agents/*)
+│   ├── requirements.txt
+│   └── .env.example                 # Copy to .env and add your API key
+└── frontend/
+    ├── src/
+    │   ├── api.js                   # All backend calls in one place
+    │   ├── data.js                  # Static content (agents info, pipeline docs)
+    │   ├── App.jsx                  # Page router
+    │   └── components/
+    │       ├── Navbar.jsx
+    │       ├── Overview.jsx         # Hero, stats, problem/solution
+    │       ├── Pipeline.jsx         # 4-layer architecture diagram
+    │       ├── Agents.jsx           # 8-agent interactive grid
+    │       ├── Demo.jsx             # Live pipeline — upload CSV, watch agents run
+    │       └── Metrics.jsx          # Evaluation framework & risk table
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js
+    └── .env.example                 # Copy to .env, set VITE_API_URL
+```
+
 ---
 
 ## Quick Start

@@ -1,77 +1,185 @@
 """
-main.py
-────────
-Entry point for the Real Estate AI Multi-Agent System.
-
-Usage:
-    python main.py
-
-Outputs:
-    - Prints the full strategy report to console (JSON)
-    - Saves outputs/final_report.json for downstream use
-      (e.g. dashboard, PDF generation)
+MARKESTATE — FastAPI Backend
+Run with: uvicorn main:app --reload
 """
 
-import json
-import os
-from datetime import datetime
+import uuid
+from typing import Any, Optional
 
-from agents.orchestrator_agent import ProjectInputs, run
+from fastapi import FastAPI, UploadFile, File, HTTPException, BackgroundTasks
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
-
-def main():
-    # ── Configure your project here ───────────────────────────────────────
-    inputs = ProjectInputs(
-        project_name="Seashore Residences Phase 2",
-        total_budget_egp=5_000_000,
-        target_locations=["North Coast", "New Cairo", "Sheikh Zayed"],
-        unit_types=["Studio", "1BR", "2BR", "3BR", "Villa"],
-        available_views=["Sea View", "Garden View", "City View"],
-        base_price_per_sqm_egp=35_000,
-        avg_unit_price_egp=3_500_000,
-        total_units=200,
-        strategy_level="Balanced",          # Conservative | Balanced | Aggressive
-        campaign_duration_weeks=8,
-        forecast_months=3,
-    )
-
-    # ── Run the full pipeline ─────────────────────────────────────────────
-    report = run(inputs)
-
-    # ── Save output ───────────────────────────────────────────────────────
-    os.makedirs("outputs", exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output_path = f"outputs/final_report_{timestamp}.json"
-
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(report.model_dump(), f, indent=2, ensure_ascii=False)
-
-    print(f"\n💾  Report saved to: {output_path}")
-
-    # ── Print executive summary + top recommendations ─────────────────────
-    print("\n" + "=" * 70)
-    print("📋  EXECUTIVE SUMMARY")
-    print("=" * 70)
-    print(report.executive_summary)
-
-    print("\n" + "=" * 70)
-    print("🥇  TOP RECOMMENDATIONS")
-    print("=" * 70)
-    for i, rec in enumerate(report.top_recommendations, 1):
-        print(f"  {i}. {rec}")
-
-    print("\n" + "=" * 70)
-    print("📊  KEY PERFORMANCE PROJECTIONS")
-    print("=" * 70)
-    a = report.performance_analytics
-    print(f"  Total Revenue Forecast : {a.total_revenue_egp:>20,.0f} EGP")
-    print(f"  Total Units Sold       : {a.total_units_sold:>20}")
-    print(f"  Overall ROI            : {a.overall_roi_pct:>19.1f} %")
-    print(f"  Strategy Efficiency    : {a.strategy_efficiency_score:>19.1f} / 10")
-
-    for kpi, value in a.executive_kpis.items():
-        print(f"  {kpi:<25}: {value}")
+from orchestrator import Orchestrator
+from agents import (
+    IngestionAgent, ClusteringAgent, PersonaAgent,
+    ChannelAgent, StrategyAgent, CampaignAgent, AnalyticsAgent,
+)
 
 
-if __name__ == "__main__":
-    main()
+app = FastAPI(title="MARKESTATE API", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# In-memory job store
+jobs: dict[str, dict[str, Any]] = {}
+
+STEP_KEYS = [
+    "ingestion", "clustering", "persona",
+    "channel", "strategy", "campaign", "analytics", "visualization",
+]
+
+# Health
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "MARKESTATE API"}
+
+# Pipeline endpoints
+def _run_pipeline_bg(job_id: str, file_bytes: bytes, filename: str, weeks: int):
+    """Background task — runs full orchestrator and writes to jobs store."""
+
+    def on_status(step_key: str, step_idx: int, message: str):
+        jobs[job_id].update({
+            "status":       "running",
+            "current_step": step_idx,
+            "step_key":     step_key,
+            "step_message": message,
+        })
+
+    try:
+        result = Orchestrator().run(file_bytes, filename, weeks, on_status)
+        jobs[job_id].update({
+            "status":       "completed",
+            "current_step": len(STEP_KEYS) - 1,
+            "step_message": "All agents completed successfully.",
+            "result":       result,
+        })
+    except Exception as e:
+        jobs[job_id].update({
+            "status":  "failed",
+            "message": str(e),
+        })
+
+
+@app.post("/pipeline/run")
+async def pipeline_run(
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    weeks: int = 8,
+):
+    job_id     = str(uuid.uuid4())
+    file_bytes = await file.read()
+    jobs[job_id] = {
+        "status":       "queued",
+        "current_step": -1,
+        "step_key":     "",
+        "step_message": "Pipeline queued.",
+        "result":       None,
+    }
+    background_tasks.add_task(_run_pipeline_bg, job_id, file_bytes, file.filename, weeks)
+    return {"job_id": job_id, "status": "queued", "message": "Pipeline started."}
+
+
+@app.get("/pipeline/status/{job_id}")
+def pipeline_status(job_id: str):
+    if job_id not in jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
+    j = jobs[job_id]
+    return {
+        "job_id":        job_id,
+        "status":        j["status"],
+        "current_step":  j["current_step"],
+        "step_key":      j.get("step_key", ""),
+        "step_message":  j.get("step_message", ""),
+        "total_steps":   len(STEP_KEYS),
+        "message":       j.get("message", ""),
+    }
+
+
+@app.get("/pipeline/result/{job_id}")
+def pipeline_result(job_id: str):
+    if job_id not in jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
+    j = jobs[job_id]
+    if j["status"] != "completed":
+        raise HTTPException(status_code=400, detail=f"Job not complete — status: {j['status']}")
+    return j["result"]
+
+
+# Individual agent endpoints
+
+@app.post("/agents/ingest")
+async def agent_ingest(file: UploadFile = File(...)):
+    file_bytes = await file.read()
+    units = IngestionAgent().run(file_bytes, file.filename)
+    return {"units": units, "row_count": len(units)}
+
+
+class ClusterRequest(BaseModel):
+    units: list
+
+@app.post("/agents/cluster")
+def agent_cluster(body: ClusterRequest):
+    clusters = ClusteringAgent().run(body.units)
+    return {"clusters": clusters}
+
+
+class PersonaRequest(BaseModel):
+    clusters: list
+
+@app.post("/agents/persona")
+def agent_persona(body: PersonaRequest):
+    personas = PersonaAgent().run(body.clusters)
+    return {"personas": personas}
+
+
+class ChannelRequest(BaseModel):
+    personas: list
+    location: Optional[str] = "Cairo"
+
+@app.post("/agents/channel")
+def agent_channel(body: ChannelRequest):
+    report = ChannelAgent().run(body.personas)
+    return report
+
+
+class StrategyRequest(BaseModel):
+    personas: list
+    market_report: dict
+
+@app.post("/agents/strategy")
+def agent_strategy(body: StrategyRequest):
+    strategies = StrategyAgent().run(body.personas, body.market_report)
+    return {"strategies": strategies}
+
+
+class CampaignRequest(BaseModel):
+    strategies: list
+    units: list
+    weeks: int = 8
+
+@app.post("/agents/campaign")
+def agent_campaign(body: CampaignRequest):
+    plan = CampaignAgent().run(body.strategies, body.units, body.weeks)
+    return plan
+
+
+class AnalyticsRequest(BaseModel):
+    campaign_plan: dict
+    units: list
+
+@app.post("/agents/analytics")
+def agent_analytics(body: AnalyticsRequest):
+    result = AnalyticsAgent().run(body.campaign_plan, body.units)
+    return result
