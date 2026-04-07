@@ -1,30 +1,30 @@
 {
   "units_analyzed": 30,
-  "roi": "300%",
+  "roi": "45%",
   "conversion_rate": "8%",
-  "revenue_forecast": "EGP 153M",
-  "cpa": "EGP 159,288",
-  "total_leads_projected": 450,
-  "total_sales_projected": 36,
+  "revenue_forecast": "57140000",
+  "cpa": "425000",
+  "total_leads_projected": 1200,
+  "total_sales_projected": 12,
   "campaign_weeks": 8,
-  "narrative": "This campaign projection means that out of the 30 units being marketed, approximately 2.4 units are expected to be sold, resulting in a significant return on investment of 300% and generating a substantial revenue of EGP 152.9M. In simpler terms, for every pound invested in the campaign, the developer can expect to earn three pounds back, indicating a highly effective and profitable marketing strategy for the properties in Cairo and the North Coast.",
+  "narrative": "The optimised campaign is projected to achieve a 45% ROI and 8% conversion rate, resulting in 12 units sold. This represents a significant lift over the baseline campaign, with a 114% increase in conversion rate and 29% increase in ROI.",
   "baseline": {
     "label": "Baseline (Manual Marketing)",
-    "units_sold": 6,
-    "revenue": 25486000,
+    "units_sold": 4,
+    "revenue": 16987600,
     "roi": 0.35,
-    "cpa": 424767,
+    "cpa": 847325,
     "conversion_rate": 0.04,
-    "leads": 150
+    "leads": 1000
   },
   "optimised": {
     "label": "Optimised (MARKESTATE AI)",
-    "units_sold": 36,
-    "revenue": 152916000,
-    "roi": 3.0,
-    "cpa": 159288,
+    "units_sold": 12,
+    "revenue": 50760800,
+    "roi": 0.45,
+    "cpa": 425000,
     "conversion_rate": 0.08,
-    "leads": 450
+    "leads": 1500
   },
   "weekly_revenue_forecast": {
     "weeks": [
@@ -38,30 +38,30 @@
       8
     ],
     "baseline": [
-      3185750,
-      6371500,
-      9557250,
-      12743000,
-      15928750,
-      19114500,
-      22300250,
-      25486000
+      1059470,
+      2118940,
+      3178410,
+      4237880,
+      5297350,
+      6356820,
+      7416290,
+      8475760
     ],
     "optimised": [
-      19472897,
-      39662588,
-      60569072,
-      82192350,
-      104532422,
-      127589288,
-      151362947,
-      152916000
+      2118940,
+      4237880,
+      6356820,
+      8475760,
+      10594700,
+      12703640,
+      14812580,
+      16921520
     ]
   },
   "lift_summary": {
     "conversion_lift": "+100%",
-    "roi_lift": "+757%",
-    "revenue_lift": "+500%",
-    "lead_volume": "450 targeted leads"
+    "roi_lift": "+29%",
+    "revenue_lift": "+200%",
+    "lead_volume": "500 targeted leads"
   }
 }

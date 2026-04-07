@@ -3,36 +3,79 @@ Strategy Agent
 --------------
 For each buyer persona, asks the LLM to write:
   • Three messaging angles  (emotional / rational / lifestyle)
-  • Platform-specific ad copy (Facebook, Instagram, 30-sec video script)
-  • Budget split across channels
+  • Per-channel ad creatives (one per recommended channel)
+  • Data-driven budget split based on channel benchmarks
   • Content pillars and a primary CTA
-Falls back to a minimal generic strategy if the LLM call fails.
+
+Uses channel_benchmarks.json for audience-fit scoring and budget guidance.
+Prompt-only — no fallback logic.
 """
 
+import json
+import os
+
 from utils.llm_client import parse_json_from_llm, run_llm
+
+_BENCHMARKS_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "channel_benchmarks.json")
+
+
+def _load_benchmarks() -> list[dict]:
+    with open(_BENCHMARKS_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 class StrategyAgent:
 
     def run(self, personas: list[dict], market_report: dict) -> list[dict]:
         ch_recs    = market_report.get("channel_recommendations", {})
+        benchmarks = _load_benchmarks()
         strategies = []
+        persona_names_so_far = []
+
         for persona in personas:
-            try:
-                strat = self._llm_strategy(persona, ch_recs)
-            except Exception:
-                strat = self._fallback_strategy(persona, ch_recs)
+            strat = self._generate_strategy(persona, ch_recs, benchmarks, persona_names_so_far)
+            persona_names_so_far.append(persona.get("name", "Buyers"))
             strategies.append(strat)
         return strategies
 
-    # ── LLM path ─────────────────────────────────────────────────────────────
-
-    def _llm_strategy(self, persona: dict, ch_recs: dict) -> dict:
+    def _generate_strategy(self, persona: dict, ch_recs: dict, benchmarks: list[dict], previous_names: list[str]) -> dict:
         name = persona.get("name", "Buyers")
         rec  = ch_recs.get(name, {})
-        ch1  = rec.get("primary",   "Instagram")
-        ch2  = rec.get("secondary", "Facebook")
-        ch3  = rec.get("tertiary",  "Google Ads")
+        channels = [rec.get("primary", ""), rec.get("secondary", ""), rec.get("tertiary", "")]
+        channels = [c for c in channels if c]
+        if not channels:
+            channels = ["Instagram", "Facebook", "Google Ads"]
+
+        # Build benchmark context for recommended channels
+        bench_lines = []
+        for ch_name in channels:
+            match = next((b for b in benchmarks if b["channel"].lower() == ch_name.lower()), None)
+            if match:
+                bench_lines.append(
+                    f"  - {ch_name}: CPL EGP {match['avg_cpl_egp']}, CTR {match['avg_ctr_pct']}%, "
+                    f"typical share {match['typical_budget_share_pct']}%, "
+                    f"strengths: {match['strengths']}, "
+                    f"caption style: {match['caption_style']}"
+                )
+            else:
+                bench_lines.append(f"  - {ch_name}: no benchmark data")
+
+        # Build the channel creatives template dynamically
+        creatives_template = ",\n    ".join(
+            f'"{ch}": "Ad copy/caption tailored to {ch} format and audience (see caption style above)"'
+            for ch in channels
+        )
+
+        # Build budget template dynamically
+        budget_template = ", ".join(f'"{ch}": XX' for ch in channels)
+
+        differentiation_note = ""
+        if previous_names:
+            differentiation_note = (
+                f"\nIMPORTANT: This persona is DIFFERENT from: {', '.join(previous_names)}. "
+                "Use completely different tone, vocabulary, ad angles, and CTA. "
+                "Do NOT reuse any headline, description, or quote from other personas."
+            )
 
         prompt = f"""You are a real estate marketing copywriter for the Egyptian market.
 
@@ -45,9 +88,18 @@ BUYER PERSONA:
   Budget range : {persona.get("budget_range", "")}
   Key message  : {persona.get("key_message", "")}
 
-RECOMMENDED CHANNELS: {ch1}, {ch2}, {ch3}
+RECOMMENDED CHANNELS WITH BENCHMARKS:
+{chr(10).join(bench_lines)}
+{differentiation_note}
 
-Return ONLY a JSON object with these exact fields:
+Based on the channel benchmarks above, determine the budget allocation percentages.
+Allocate MORE budget to channels with lower CPL and higher audience fit for this persona.
+The percentages must sum to 100.
+
+For EACH recommended channel, write a creative (ad copy or caption) that matches
+that channel's caption style and format. Each creative must be unique and tailored.
+
+Return ONLY a JSON object:
 {{
   "persona_name"      : "{name}",
   "cluster_id"        : {persona.get("cluster_id", 0)},
@@ -56,59 +108,21 @@ Return ONLY a JSON object with these exact fields:
     "rational"  : "ROI / value message — max 12 words",
     "lifestyle" : "Aspiration / lifestyle line — max 12 words"
   }},
-  "facebook_ad"        : "Facebook body copy, 80-100 words, ends with CTA",
-  "instagram_caption"  : "Instagram caption, 40-50 words, emojis + 5 hashtags",
+  "channel_creatives" : {{
+    {creatives_template}
+  }},
   "video_script"       : "30-second script: [0-5s hook] [5-20s benefit] [20-30s CTA]",
-  "channels"           : ["{ch1}", "{ch2}", "{ch3}"],
-  "budget_allocation"  : {{"{ch1}": 40, "{ch2}": 30, "{ch3}": 20, "WhatsApp/Email": 10}},
+  "channels"           : {json.dumps(channels)},
+  "budget_allocation"  : {{{budget_template}}},
   "content_pillars"    : ["pillar 1", "pillar 2", "pillar 3"],
   "cta"                : "Primary call-to-action text (5-7 words)"
 }}
 No extra text — valid JSON only."""
 
-        raw   = run_llm(prompt, max_tokens=900)
+        raw   = run_llm(prompt, max_tokens=1200)
         strat = parse_json_from_llm(raw)
 
-        # Guarantee essential keys are present
+        # Ensure essential keys
         strat["persona_name"] = name
         strat["cluster_id"]   = persona.get("cluster_id", 0)
         return strat
-
-    # ── Fallback ─────────────────────────────────────────────────────────────
-
-    @staticmethod
-    def _fallback_strategy(persona: dict, ch_recs: dict) -> dict:
-        """Used only when the LLM call fails. Returns a minimal generic strategy."""
-        name = persona.get("name", "Buyers")
-        rec  = ch_recs.get(name, {})
-        ch1  = rec.get("primary",   "Instagram")
-        ch2  = rec.get("secondary", "Facebook")
-        ch3  = rec.get("tertiary",  "Google Ads")
-
-        return {
-            "persona_name": name,
-            "cluster_id":   persona.get("cluster_id", 0),
-            "messaging_angles": {
-                "emotional": f"Your dream home, designed for {name}.",
-                "rational":  "Prime location. Flexible payment. Strong ROI.",
-                "lifestyle": "Live where ambition meets comfort.",
-            },
-            "facebook_ad": (
-                f"Discover properties crafted for {name}. Premium quality, unbeatable value, "
-                "flexible payment plans. Book your free consultation today."
-            ),
-            "instagram_caption": (
-                f"Your dream home is closer than you think ✨ "
-                f"Exclusive properties for {name}. Flexible payments. Link in bio! "
-                "#RealEstateEgypt #NewCairo #DreamHome #PropertyInvestment #NorthCoast"
-            ),
-            "video_script": (
-                f"[0-5s] Looking for your perfect home? "
-                f"[5-20s] Premium units in prime locations with flexible plans for {name}. "
-                "[20-30s] Limited units available — visit us today!"
-            ),
-            "channels":          [ch1, ch2, ch3],
-            "budget_allocation": {ch1: 40, ch2: 30, ch3: 20, "WhatsApp/Email": 10},
-            "content_pillars":   ["Property showcase", "Investment value", "Lifestyle aspiration"],
-            "cta":               "Book Your Free Consultation Now",
-        }

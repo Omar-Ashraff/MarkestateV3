@@ -1,0 +1,130 @@
+[
+  {
+    "channel": "Instagram",
+    "audience_fit": {
+      "young_professionals": 0.95,
+      "growing_families": 0.60,
+      "investors": 0.40,
+      "luxury_buyers": 0.85
+    },
+    "avg_cpl_egp": 300,
+    "avg_ctr_pct": 1.5,
+    "best_content_format": "Reels + Stories",
+    "age_range_sweet_spot": "18-40",
+    "typical_budget_share_pct": 35,
+    "strengths": "Highest engagement for visual property content; Reels 3x organic reach",
+    "caption_style": "Short, punchy caption with emojis + 5 relevant hashtags"
+  },
+  {
+    "channel": "Facebook",
+    "audience_fit": {
+      "young_professionals": 0.55,
+      "growing_families": 0.90,
+      "investors": 0.50,
+      "luxury_buyers": 0.35
+    },
+    "avg_cpl_egp": 225,
+    "avg_ctr_pct": 2.8,
+    "best_content_format": "Video + Carousel + Lead Form",
+    "age_range_sweet_spot": "30-50",
+    "typical_budget_share_pct": 30,
+    "strengths": "Dominant for family/mid-age buyers; best lead gen forms; lookalike audiences",
+    "caption_style": "Longer body copy (80-100 words), storytelling tone, ends with clear CTA"
+  },
+  {
+    "channel": "Google Ads",
+    "audience_fit": {
+      "young_professionals": 0.65,
+      "growing_families": 0.60,
+      "investors": 0.70,
+      "luxury_buyers": 0.55
+    },
+    "avg_cpl_egp": 1150,
+    "avg_ctr_pct": 3.5,
+    "best_content_format": "Search + Display Retargeting",
+    "age_range_sweet_spot": "25-55",
+    "typical_budget_share_pct": 20,
+    "strengths": "Captures high purchase-intent buyers; strong retargeting ROI",
+    "caption_style": "Concise headline (30 chars) + description (90 chars), benefit-driven, keyword-rich"
+  },
+  {
+    "channel": "LinkedIn",
+    "audience_fit": {
+      "young_professionals": 0.45,
+      "growing_families": 0.20,
+      "investors": 0.90,
+      "luxury_buyers": 0.70
+    },
+    "avg_cpl_egp": 650,
+    "avg_ctr_pct": 1.2,
+    "best_content_format": "Thought Leadership + Sponsored InMail",
+    "age_range_sweet_spot": "30-55",
+    "typical_budget_share_pct": 15,
+    "strengths": "High-value leads; 2x conversion rate vs other channels for investors/luxury",
+    "caption_style": "Professional tone, data-driven, market insight angle, 50-80 words"
+  },
+  {
+    "channel": "WhatsApp",
+    "audience_fit": {
+      "young_professionals": 0.70,
+      "growing_families": 0.85,
+      "investors": 0.60,
+      "luxury_buyers": 0.90
+    },
+    "avg_cpl_egp": 50,
+    "avg_ctr_pct": 85.0,
+    "best_content_format": "Broadcast Lists + Voice Notes + Quick Replies",
+    "age_range_sweet_spot": "25-55",
+    "typical_budget_share_pct": 8,
+    "strengths": "85% open rate; highest personal touch; critical for luxury closing",
+    "caption_style": "Conversational, personal, brief (2-3 sentences), include a direct question"
+  },
+  {
+    "channel": "YouTube",
+    "audience_fit": {
+      "young_professionals": 0.50,
+      "growing_families": 0.65,
+      "investors": 0.75,
+      "luxury_buyers": 0.60
+    },
+    "avg_cpl_egp": 400,
+    "avg_ctr_pct": 1.8,
+    "best_content_format": "Pre-roll (15s) + Property Tour (3-5 min)",
+    "age_range_sweet_spot": "25-55",
+    "typical_budget_share_pct": 12,
+    "strengths": "Long-form engagement for investors; pre-roll builds awareness efficiently",
+    "caption_style": "Video script format: [Hook 0-5s] [Benefit 5-20s] [CTA 20-30s]"
+  },
+  {
+    "channel": "TikTok",
+    "audience_fit": {
+      "young_professionals": 0.85,
+      "growing_families": 0.30,
+      "investors": 0.15,
+      "luxury_buyers": 0.25
+    },
+    "avg_cpl_egp": 180,
+    "avg_ctr_pct": 2.2,
+    "best_content_format": "Short-form vertical video (15-60s)",
+    "age_range_sweet_spot": "18-35",
+    "typical_budget_share_pct": 10,
+    "strengths": "Viral reach for awareness; strong with Gen-Z and young millennials",
+    "caption_style": "Ultra-short, trend-driven, casual tone, 1-2 sentences + trending hashtags"
+  },
+  {
+    "channel": "Email",
+    "audience_fit": {
+      "young_professionals": 0.40,
+      "growing_families": 0.55,
+      "investors": 0.80,
+      "luxury_buyers": 0.65
+    },
+    "avg_cpl_egp": 30,
+    "avg_ctr_pct": 3.5,
+    "best_content_format": "Personalized drip sequences + Newsletter",
+    "age_range_sweet_spot": "30-55",
+    "typical_budget_share_pct": 5,
+    "strengths": "Lowest cost; 4x conversion with personalized sequences; great for nurture",
+    "caption_style": "Subject line (6-10 words, curiosity-driven) + body (100-150 words, value-first)"
+  }
+]

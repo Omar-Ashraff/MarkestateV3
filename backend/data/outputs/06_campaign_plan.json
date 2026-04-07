@@ -1,8 +1,8 @@
 {
   "phase_structure": {
     "phase_1": "Weeks 1-2: Introduction and Awareness",
-    "phase_2": "Weeks 3-4: Engagement and Consideration",
-    "phase_3": "Weeks 5-8: Conversion and Retention"
+    "phase_2": "Weeks 3-4: Engagement and Interest",
+    "phase_3": "Weeks 5-8: Conversion and Sales"
   },
   "weekly_schedule": [
     {
@@ -10,186 +10,211 @@
       "theme": "Luxury Living",
       "persona_focus": "Sea Breeze Elite",
       "unit_ids": [
-        "U006",
-        "U026"
+        "U002",
+        "U004",
+        "U008"
       ],
       "channels": [
+        "Instagram Reels",
         "LinkedIn",
-        "Instagram"
+        "YouTube ads"
       ],
-      "action": "Launch targeted ads on LinkedIn and Instagram",
-      "content_type": "Image and Video",
+      "action": "Launch targeted ads on social media platforms",
+      "content_type": "Video",
       "budget_percentage": 15
     },
     {
       "week": 2,
-      "theme": "Luxury Living",
-      "persona_focus": "Cairo Elite",
+      "theme": "Coastal Getaways",
+      "persona_focus": "Aurum Coastals",
       "unit_ids": [
-        "U008",
-        "U004"
+        "U006",
+        "U012",
+        "U018"
       ],
       "channels": [
-        "Instagram",
-        "Facebook"
+        "LinkedIn",
+        "WhatsApp investment groups",
+        "Aqarmap and Bayut"
       ],
-      "action": "Share engaging content on Instagram and Facebook",
-      "content_type": "Image and Video",
-      "budget_percentage": 18
-    },
-    {
-      "week": 3,
-      "theme": "Ultra-Luxury Features",
-      "persona_focus": "Sea Breeze Elite",
-      "unit_ids": [
-        "U016",
-        "U002"
-      ],
-      "channels": [
-        "WhatsApp",
-        "Instagram"
-      ],
-      "action": "Send personalized messages on WhatsApp and share on Instagram",
-      "content_type": "Text and Image",
+      "action": "Share exclusive listings with investment groups",
+      "content_type": "Image",
       "budget_percentage": 12
     },
     {
-      "week": 4,
-      "theme": "Ultra-Luxury Features",
-      "persona_focus": "Cairo Luxury Seeker",
+      "week": 3,
+      "theme": "City Living",
+      "persona_focus": "Cairo Pulse",
       "unit_ids": [
-        "U024",
-        "U012"
+        "U001",
+        "U005",
+        "U011"
       ],
       "channels": [
-        "Google Ads",
-        "Facebook"
+        "Instagram",
+        "Facebook",
+        "Google Ads"
       ],
-      "action": "Run targeted Google Ads and share on Facebook",
-      "content_type": "Text and Image",
+      "action": "Create engaging content for social media platforms",
+      "content_type": "Reel",
+      "budget_percentage": 18
+    },
+    {
+      "week": 4,
+      "theme": "Family Homes",
+      "persona_focus": "Golden Nesters",
+      "unit_ids": [
+        "U003",
+        "U007",
+        "U013"
+      ],
+      "channels": [
+        "Facebook",
+        "WhatsApp campaigns",
+        "Local print media"
+      ],
+      "action": "Share family-friendly listings with local communities",
+      "content_type": "Print Ad",
       "budget_percentage": 10
     },
     {
       "week": 5,
-      "theme": "Luxury Lifestyle",
-      "persona_focus": "Cairo Aspirer",
-      "unit_ids": [
-        "U027",
-        "U018"
-      ],
-      "channels": [
-        "Facebook",
-        "Instagram"
-      ],
-      "action": "Share aspirational content on Facebook and Instagram",
-      "content_type": "Image and Video",
-      "budget_percentage": 8
-    },
-    {
-      "week": 6,
-      "theme": "Luxury Lifestyle",
+      "theme": "Luxury Units",
       "persona_focus": "Sea Breeze Elite",
       "unit_ids": [
-        "U006",
+        "U015",
+        "U024",
         "U026"
       ],
       "channels": [
+        "Instagram Reels",
         "LinkedIn",
-        "Instagram"
+        "YouTube ads"
       ],
-      "action": "Share exclusive offers on LinkedIn and Instagram",
-      "content_type": "Text and Image",
+      "action": "Host exclusive open houses for luxury units",
+      "content_type": "Video",
+      "budget_percentage": 15
+    },
+    {
+      "week": 6,
+      "theme": "Coastal Luxury",
+      "persona_focus": "Aurum Coastals",
+      "unit_ids": [
+        "U010",
+        "U014",
+        "U020"
+      ],
+      "channels": [
+        "LinkedIn",
+        "WhatsApp investment groups",
+        "Aqarmap and Bayut"
+      ],
+      "action": "Offer exclusive discounts to investment groups",
+      "content_type": "Image",
       "budget_percentage": 12
     },
     {
       "week": 7,
-      "theme": "Ultra-Luxury Experience",
-      "persona_focus": "Cairo Elite",
+      "theme": "Premium Properties",
+      "persona_focus": "Nile Bloomers",
       "unit_ids": [
-        "U008",
-        "U004"
+        "U009",
+        "U019",
+        "U022"
       ],
       "channels": [
-        "Instagram",
-        "Facebook"
+        "Facebook",
+        "Google Ads",
+        "WhatsApp campaigns"
       ],
-      "action": "Share immersive experiences on Instagram and Facebook",
-      "content_type": "Video and Image",
-      "budget_percentage": 10
+      "action": "Share premium listings with targeted audiences",
+      "content_type": "Reel",
+      "budget_percentage": 13
     },
     {
       "week": 8,
-      "theme": "Luxury Investment",
-      "persona_focus": "Cairo Luxury Seeker",
+      "theme": "Final Offers",
+      "persona_focus": "All Personas",
       "unit_ids": [
-        "U016",
-        "U002"
+        "U002",
+        "U004",
+        "U008",
+        "U015",
+        "U024",
+        "U026"
       ],
       "channels": [
+        "Instagram Reels",
+        "LinkedIn",
+        "YouTube ads",
+        "Facebook",
         "Google Ads",
-        "LinkedIn"
+        "WhatsApp campaigns"
       ],
-      "action": "Run targeted Google Ads and share on LinkedIn",
-      "content_type": "Text and Image",
+      "action": "Launch final campaign with exclusive offers",
+      "content_type": "Video",
       "budget_percentage": 15
     }
   ],
   "priority_units": [
     {
-      "unit_id": "U006",
-      "project": "Hacienda White",
+      "unit_id": "U002",
+      "project": "Hacienda Bay",
       "priority_score": 0.95,
-      "reason": "High demand and luxury features"
+      "reason": "Luxury unit with sea view and high demand"
     },
     {
-      "unit_id": "U026",
-      "project": "Fouka Bay",
+      "unit_id": "U004",
+      "project": "Marassi",
       "priority_score": 0.92,
-      "reason": "Ultra-luxury features and sea view"
+      "reason": "Ultra-luxury unit with sea view and high price"
     },
     {
       "unit_id": "U008",
       "project": "La Vista Ray",
       "priority_score": 0.9,
-      "reason": "Ultra-luxury features and sea view"
+      "reason": "Ultra-luxury unit with sea view and high demand"
     },
     {
-      "unit_id": "U004",
-      "project": "Marassi",
+      "unit_id": "U015",
+      "project": "Uptown Cairo",
       "priority_score": 0.88,
-      "reason": "Ultra-luxury features and sea view"
-    },
-    {
-      "unit_id": "U016",
-      "project": "Riviera Beach",
-      "priority_score": 0.85,
-      "reason": "Ultra-luxury features and sea view"
-    },
-    {
-      "unit_id": "U002",
-      "project": "Hacienda Bay",
-      "priority_score": 0.82,
-      "reason": "Luxury features and sea view"
+      "reason": "Luxury unit with city view and high demand"
     },
     {
       "unit_id": "U024",
       "project": "Caesar Bay",
+      "priority_score": 0.85,
+      "reason": "Ultra-luxury unit with sea view and high price"
+    },
+    {
+      "unit_id": "U026",
+      "project": "Fouka Bay",
+      "priority_score": 0.82,
+      "reason": "Ultra-luxury unit with sea view and high demand"
+    },
+    {
+      "unit_id": "U006",
+      "project": "Hacienda White",
       "priority_score": 0.8,
-      "reason": "Ultra-luxury features and sea view"
+      "reason": "Luxury unit with sea view and high demand"
     },
     {
       "unit_id": "U012",
       "project": "Silver Sands",
       "priority_score": 0.78,
-      "reason": "Luxury features and sea view"
+      "reason": "Luxury unit with sea view and high demand"
     }
   ],
   "budget_breakdown": {
-    "LinkedIn": 16,
-    "Instagram": 34,
-    "WhatsApp": 8,
-    "Facebook": 20,
-    "Google Ads": 12
+    "Instagram Reels": 14,
+    "LinkedIn": 24,
+    "YouTube ads": 6,
+    "Facebook": 26,
+    "Google Ads": 14,
+    "WhatsApp campaigns": 8,
+    "Aqarmap and Bayut": 4,
+    "Local print media": 4
   },
   "duration_weeks": 8,
   "total_weeks": 8,

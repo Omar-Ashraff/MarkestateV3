@@ -30,10 +30,10 @@
     "title": "Buyer Persona Segmentation",
     "labels": [
       "Sea Breeze Elite",
-      "Cairo Elite",
-      "Sea Breeze Elite",
-      "Cairo Luxury Seeker",
-      "Cairo Aspirer"
+      "Nile Bloomers",
+      "Aurum Coastals",
+      "Cairo Pulse",
+      "Golden Nesters"
     ],
     "data": [
       10,
@@ -60,11 +60,11 @@
       "Converted"
     ],
     "values": [
-      4500,
-      450,
-      202,
-      81,
-      36
+      12000,
+      1200,
+      540,
+      216,
+      12
     ]
   },
   "revenue_chart": {
@@ -81,24 +81,24 @@
       8
     ],
     "baseline": [
-      3185750,
-      6371500,
-      9557250,
-      12743000,
-      15928750,
-      19114500,
-      22300250,
-      25486000
+      1059470,
+      2118940,
+      3178410,
+      4237880,
+      5297350,
+      6356820,
+      7416290,
+      8475760
     ],
     "optimised": [
-      19472897,
-      39662588,
-      60569072,
-      82192350,
-      104532422,
-      127589288,
-      151362947,
-      152916000
+      2118940,
+      4237880,
+      6356820,
+      8475760,
+      10594700,
+      12703640,
+      14812580,
+      16921520
     ],
     "x_label": "Campaign Week",
     "y_label": "Revenue (EGP)"
@@ -107,20 +107,28 @@
     "type": "donut",
     "title": "Budget Allocation by Channel",
     "labels": [
+      "Instagram Reels",
       "LinkedIn",
-      "Instagram",
-      "WhatsApp",
-      "WhatsApp/Email",
+      "YouTube ads",
       "Facebook",
-      "Google Ads"
+      "Google Ads",
+      "WhatsApp campaigns",
+      "WhatsApp investment groups",
+      "Aqarmap and Bayut",
+      "Instagram",
+      "Local print media"
     ],
     "data": [
-      16,
-      34,
-      8,
-      10,
-      20,
-      12
+      6,
+      24,
+      2,
+      28,
+      18,
+      6,
+      4,
+      4,
+      6,
+      2
     ],
     "colors": [
       "#7B1535",
@@ -139,27 +147,27 @@
       "ROI %"
     ],
     "baseline": [
-      6,
-      150,
+      4,
+      1000,
       35
     ],
     "optimised": [
-      36,
-      450,
-      300
+      12,
+      1500,
+      45
     ]
   },
   "priority_chart": {
     "type": "horizontal_bar",
     "title": "Top Priority Units for Campaign",
     "labels": [
-      "U006 – Hacienda White",
-      "U026 – Fouka Bay",
-      "U008 – La Vista Ray",
-      "U004 – Marassi",
-      "U016 – Riviera Beach",
       "U002 – Hacienda Bay",
+      "U004 – Marassi",
+      "U008 – La Vista Ray",
+      "U015 – Uptown Cairo",
       "U024 – Caesar Bay",
+      "U026 – Fouka Bay",
+      "U006 – Hacienda White",
       "U012 – Silver Sands"
     ],
     "data": [

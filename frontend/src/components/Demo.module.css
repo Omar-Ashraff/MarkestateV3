@@ -41,7 +41,7 @@
   align-items: center;
 }
 
-.heroText { }
+.heroText { position: relative; }
 
 .tag {
   display: inline-flex;
@@ -535,7 +535,7 @@
 }
 
 /* Scenario bar chart */
-.scenarioSection { }
+.scenarioSection { position: relative; }
 .scenarioChart   { display: flex; flex-direction: column; gap: 20px; }
 .metricRow       { display: flex; align-items: center; gap: 20px; }
 .metricLabel     { font-size: 12px; color: var(--white); font-weight: 600; min-width: 80px; }
@@ -549,7 +549,7 @@
 .barValOpt       { color: #E8A0B0; }
 
 /* Conversion funnel */
-.funnelSection { }
+.funnelSection { position: relative; }
 .funnelChart   { display: flex; flex-direction: column; gap: 8px; }
 .funnelRow     { display: flex; align-items: center; gap: 12px; }
 .funnelBar     {
@@ -561,37 +561,76 @@
 .funnelStage { font-size: 11px; color: rgba(255,255,255,0.75); white-space: nowrap; font-weight: 500; }
 .funnelVal   { font-size: 12px; color: var(--tan); font-weight: 600; white-space: nowrap; }
 
-/* Channel allocation */
-.channelAllocSection { margin-bottom: 28px; }
-.channelAllocGrid    { display: flex; flex-direction: column; gap: 10px; }
-.channelAllocRow     { display: flex; align-items: center; gap: 14px; }
-.chanLabel           { font-size: 12px; color: var(--white); min-width: 120px; font-weight: 500; }
-.chanTrack           { flex: 1; height: 10px; background: rgba(196,180,154,0.06); border-radius: 6px; overflow: hidden; }
-.chanFill            { height: 100%; background: linear-gradient(90deg, #8B6914, #C4A35A); border-radius: 6px; transition: width 0.9s ease; }
-.chanPct             { font-size: 12px; color: var(--tan); min-width: 36px; font-weight: 600; }
+.kpiIcon  { font-size: 18px; margin-bottom: 6px; }
+.metricIcon { font-size: 14px; margin-right: 4px; vertical-align: middle; }
 
-/* ── Cluster distribution bars ─────────────────────────────────── */
-.clusterSection  { margin-bottom: 28px; }
-.clusterBars     { display: flex; flex-direction: column; gap: 10px; }
-.clusterBarRow   { display: flex; align-items: center; gap: 14px; }
-.clusterBarLabel { font-size: 12px; color: var(--white); min-width: 160px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.clusterBarTrack { flex: 1; height: 12px; background: rgba(196,180,154,0.06); border-radius: 6px; overflow: hidden; }
-.clusterBarFill  { height: 100%; border-radius: 6px; transition: width 0.9s ease; opacity: 0.8; }
-.clusterBarVal   { font-size: 12px; color: var(--tan); min-width: 70px; font-weight: 600; text-align: right; }
+/* Funnel drop badge */
+.funnelDrop { font-size: 9px; color: #F87171; background: rgba(248,113,113,0.08); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
 
-.sectionBadge {
-  margin-left: 12px; font-size: 9px; font-weight: 600; letter-spacing: 0.06em;
-  padding: 2px 10px; border-radius: 20px;
-  background: rgba(139,105,20,0.12); border: 1px solid rgba(139,105,20,0.25);
-  color: #F0CC80; text-transform: none; vertical-align: middle;
+/* ── Segment section (replaces cluster bars) ──────────────────── */
+.segmentSection  { margin-bottom: 28px; }
+.segmentLayout   {
+  display: flex; align-items: center; gap: 32px;
+  background: rgba(48,38,28,0.5); border: 1px solid rgba(196,180,154,0.08);
+  border-radius: 14px; padding: 28px;
 }
+.segmentDonut    { flex-shrink: 0; }
+.segmentCards    { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 
-/* Sparkline */
-.sparklineSection { margin-bottom: 8px; }
-.sparklineSvg     { width: 100%; height: 80px; display: block; }
-.sparklineLegend  { display: flex; gap: 24px; margin-top: 8px; }
-.legendBase       { font-size: 11px; color: rgba(196,180,154,0.35); }
-.legendOpt        { font-size: 11px; color: var(--burgundy); font-weight: 600; }
+.segmentCard {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 10px;
+  background: rgba(35,28,22,0.6); border: 1px solid rgba(196,180,154,0.06);
+  transition: all 0.25s;
+}
+.segmentCard:hover { background: rgba(35,28,22,0.9); border-color: rgba(196,180,154,0.12); }
+
+.segmentColorDot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.segmentInfo     { flex: 1; min-width: 0; }
+.segmentName     { font-size: 13px; font-weight: 600; margin-bottom: 2px; color: var(--white); }
+.segmentMeta     { font-size: 10px; color: rgba(196,180,154,0.5); display: flex; gap: 4px; flex-wrap: wrap; }
+.segmentStats    { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.segmentCount    { font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1; color: var(--white); }
+.segmentPct      { font-size: 9px; color: rgba(196,180,154,0.4); font-weight: 600; }
+
+/* ── Channel donut + legend ───────────────────────────────────── */
+.channelAllocSection { margin-bottom: 28px; }
+.channelLayout {
+  display: flex; align-items: center; gap: 32px;
+  background: rgba(48,38,28,0.5); border: 1px solid rgba(196,180,154,0.08);
+  border-radius: 14px; padding: 24px 28px;
+}
+.channelDonut  { flex-shrink: 0; }
+.channelLegend { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+.channelLegendRow {
+  display: flex; align-items: center; gap: 8px;
+}
+.channelLegDot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.channelLegIcon { font-size: 14px; flex-shrink: 0; }
+.channelLegName { font-size: 12px; color: var(--white); min-width: 100px; font-weight: 500; }
+.channelLegBar  { flex: 1; height: 6px; background: rgba(196,180,154,0.06); border-radius: 4px; overflow: hidden; }
+.channelLegFill { height: 100%; border-radius: 4px; transition: width 0.9s ease; opacity: 0.85; }
+.channelLegPct  { font-size: 11px; color: var(--tan); min-width: 32px; text-align: right; font-weight: 600; }
+
+/* ── Revenue forecast chart ───────────────────────────────────── */
+.revenueSection  { margin-bottom: 8px; }
+.revenueChartWrap {
+  background: rgba(48,38,28,0.4); border: 1px solid rgba(196,180,154,0.06);
+  border-radius: 12px; padding: 16px 8px 8px; overflow: hidden;
+}
+.revenueSvg      { width: 100%; height: 130px; display: block; }
+.revenueWeeks {
+  display: flex; justify-content: space-between;
+  padding: 8px 10px 0;
+}
+.revenueWeekLabel { font-size: 9px; color: rgba(196,180,154,0.3); font-weight: 600; }
+
+.sparklineLegend  { display: flex; gap: 24px; margin-top: 10px; }
+.legendBase       { font-size: 11px; color: rgba(196,180,154,0.35); display: flex; align-items: center; gap: 6px; }
+.legendOpt        { font-size: 11px; color: var(--burgundy); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.legendDotOpt     { display: inline-block; width: 10px; height: 3px; background: #7B1535; border-radius: 2px; }
+.legendDotBase    { display: inline-block; width: 10px; height: 3px; background: rgba(196,180,154,0.25); border-radius: 2px; border: 1px dashed rgba(196,180,154,0.4); }
 
 /* ── Personas tab ──────────────────────────────────────────────── */
 .personasTab {
@@ -701,13 +740,19 @@
 .campaignTab { padding-top: 28px; }
 
 .phaseSection { margin-bottom: 28px; }
-.phaseGrid    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.phaseFlow    { display: flex; align-items: stretch; gap: 0; }
+.phaseFlowItem { display: flex; align-items: center; flex: 1; }
+.phaseArrow {
+  font-size: 20px; color: rgba(196,180,154,0.2); padding: 0 8px; flex-shrink: 0;
+  display: flex; align-items: center;
+}
 .phaseCard    {
   background: rgba(48,38,28,0.76); border: 1px solid rgba(196,180,154,0.09);
   border-top: 3px solid; border-radius: 12px; padding: 18px 20px;
-  transition: all 0.3s;
+  transition: all 0.3s; flex: 1;
 }
 .phaseCard:hover { background: rgba(35,28,22,0.95); }
+.phaseIcon  { font-size: 20px; margin-bottom: 8px; }
 .phaseLabel { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
 .phaseDesc  { font-size: 12px; color: rgba(250,250,248,0.72); line-height: 1.55; }
 
@@ -723,19 +768,42 @@
 .priorityGrid    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .priorityCard    {
   background: rgba(48,38,28,0.76); border: 1px solid rgba(196,180,154,0.09);
-  border-radius: 12px; padding: 18px 20px; position: relative; overflow: hidden;
+  border-radius: 14px; padding: 0; overflow: hidden;
   transition: all 0.3s;
 }
 .priorityCard:hover { border-color: rgba(196,180,154,0.14); transform: translateY(-2px); }
-.priorityRank       { position: absolute; top: 10px; right: 14px; font-family: 'Bebas Neue', sans-serif; font-size: 22px; opacity: 0.15; }
-.priorityId         { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
-.priorityProject    { font-size: 11px; color: var(--tan); margin-bottom: 10px; }
-.priorityScoreTrack { height: 4px; background: rgba(196,180,154,0.08); border-radius: 4px; margin-bottom: 6px; overflow: hidden; }
-.priorityScoreBar   { height: 100%; background: var(--burgundy); border-radius: 4px; }
-.priorityScoreVal   { font-size: 11px; color: var(--tan); margin-bottom: 6px; }
-.priorityReason     { font-size: 11px; color: rgba(196,180,154,0.4); line-height: 1.4; border-top: 1px solid rgba(196,180,154,0.06); padding-top: 6px; margin-top: 4px; }
 
-.scheduleSection {}
+.priorityHeader {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px; border-bottom: 1px solid rgba(196,180,154,0.06);
+}
+.priorityMedal  { font-size: 20px; flex-shrink: 0; }
+.priorityTitle  { font-family: 'DM Serif Display', serif; font-size: 15px; font-weight: 600; color: var(--white); }
+
+.priorityDetails { padding: 12px 18px; display: flex; flex-direction: column; gap: 6px; }
+.priorityDetail  { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(250,250,248,0.65); }
+.detailIcon      { font-size: 12px; flex-shrink: 0; }
+
+.scoreGauge       { padding: 0 18px 14px; }
+.scoreGaugeLabel  { font-size: 9px; color: rgba(196,180,154,0.35); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; font-weight: 600; }
+.scoreGaugeTrack  { height: 6px; background: rgba(196,180,154,0.08); border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
+.scoreGaugeBar    { height: 100%; background: linear-gradient(90deg, #7B1535, #E8A0B0); border-radius: 4px; transition: width 0.8s ease; }
+.scoreGaugeVal    { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: #E8A0B0; line-height: 1; }
+.scoreGaugeVal span { font-size: 12px; color: rgba(196,180,154,0.3); }
+
+.priorityReason {
+  font-size: 11px; color: rgba(196,180,154,0.4); line-height: 1.4;
+  border-top: 1px solid rgba(196,180,154,0.06); padding: 8px 18px 14px; margin-top: 0;
+}
+
+.sectionBadge {
+  margin-left: 12px; font-size: 9px; font-weight: 600; letter-spacing: 0.06em;
+  padding: 2px 10px; border-radius: 20px;
+  background: rgba(139,105,20,0.12); border: 1px solid rgba(139,105,20,0.25);
+  color: #F0CC80; text-transform: none; vertical-align: middle;
+}
+
+.scheduleSection { position: relative; }
 .scheduleScroll  {
   display: flex; gap: 14px; overflow-x: auto;
   padding-bottom: 12px; scroll-snap-type: x mandatory;
@@ -822,7 +890,7 @@
   font-size: 13px; line-height: 1.7; color: rgba(250,250,248,0.7);
 }
 .scriptTimecode { color: var(--burgundy); font-weight: 700; font-size: 11px; letter-spacing: 0.04em; }
-.scriptText     { }
+.scriptText     { display: inline; }
 
 /* Content pillars + budget mini */
 .strategyFooter {
@@ -872,12 +940,15 @@
   .stepCard:nth-child(3) { border-radius: 0 0 0 12px; }
   .stepCard:first-child { border-radius: 12px 0 0 0; }
   .stepCard:last-child { border-radius: 0 0 12px 0; }
+  .segmentLayout   { flex-direction: column; align-items: flex-start; }
+  .channelLayout   { flex-direction: column; align-items: flex-start; }
+  .phaseFlow       { flex-direction: column; }
+  .phaseArrow      { transform: rotate(90deg); padding: 4px 0; }
 }
 
 @media (max-width: 768px) {
   .hero, .pipelineLayout, .results, .howItWorks { padding-left: 20px; padding-right: 20px; }
   .kpiGrid       { grid-template-columns: repeat(2, 1fr); }
-  .phaseGrid     { grid-template-columns: 1fr; }
   .priorityGrid  { grid-template-columns: 1fr 1fr; }
   .adGrid        { grid-template-columns: 1fr; }
   .tabBar        { overflow-x: auto; }
@@ -890,4 +961,5 @@
   .stepCard:first-child { border-radius: 12px 12px 0 0; }
   .stepCard:last-child { border-radius: 0 0 12px 12px; }
   .stepCardArrow { display: none; }
+  .priorityGrid  { grid-template-columns: 1fr; }
 }

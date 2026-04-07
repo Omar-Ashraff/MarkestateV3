@@ -2,105 +2,105 @@
   {
     "cluster_id": 0,
     "name": "Sea Breeze Elite",
-    "age_range": "35-50",
-    "income_level": "High Net Worth (EGP 100K-250K/month)",
-    "description": "This persona leads a luxurious lifestyle, often traveling and enjoying high-end experiences, and is looking for a premium seaside property to serve as a summer getaway or a profitable rental investment. They value exclusivity, stunning sea views, and top-notch amenities, and are willing to pay a premium for them.",
+    "age_range": "35-55",
+    "income_level": "EGP 100,000 - 500,000 per month",
+    "description": "They are high-income individuals seeking a luxurious sea-view property in the North Coast to enjoy their summer vacations and entertain their friends and family, they value exclusivity and premium amenities. They are looking for a spacious and stylish unit that reflects their social status and provides a unique living experience.",
     "motivations": [
+      "Prestige and social status",
       "Luxury and exclusivity",
-      "Profitable investment opportunity",
-      "Unparalleled sea views"
+      "Unbeatable sea views"
     ],
     "preferred_channels": [
       "Social media ads",
       "Influencer marketing",
-      "High-end real estate magazines"
+      "Luxury real estate magazines"
     ],
-    "budget_range": "EGP 2.5M - 6.5M",
-    "key_message": "Own a Piece of Paradise: Luxury Sea-Facing Units in the North Coast",
+    "budget_range": "EGP 2,800,000 – EGP 6,300,000",
+    "key_message": "Experience the epitome of luxury living with breathtaking sea views in the North Coast's most exclusive community",
     "unit_count": 10,
     "dominant_location": "North Coast"
   },
   {
     "cluster_id": 1,
-    "name": "Cairo Elite",
+    "name": "Nile Bloomers",
     "age_range": "35-50",
-    "income_level": "Upper Class (EGP 80K-150K/month)",
-    "description": "This persona leads a luxurious lifestyle, valuing premium quality and exclusivity, and is looking for a high-end property in a prime Cairo location to match their status. They prioritize a serene and private living environment, such as a garden view, to escape the city's hustle and bustle.",
+    "income_level": "EGP 50,000 - 150,000 per month",
+    "description": "They are established professionals and young families seeking a serene and upscale living experience in Cairo, with a strong desire for a garden view and premium amenities. They want a spacious and modern unit that provides a peaceful retreat from the city's hustle and bustle",
     "motivations": [
-      "Prestige and social status",
-      "Luxurious living experience",
-      "Secure investment opportunity"
+      "Proximity to top schools",
+      "Access to premium healthcare",
+      "Garden view and outdoor spaces"
     ],
     "preferred_channels": [
       "Social media ads",
-      "Influencer marketing",
-      "High-end property exhibitions"
+      "Influencer partnerships",
+      "Referrals from friends and family"
     ],
-    "budget_range": "EGP 2M - 4M",
-    "key_message": "Experience the epitome of luxury living in Cairo's most exclusive garden-view properties",
+    "budget_range": "EGP 2,100,000 – EGP 3,700,000",
+    "key_message": "Elevate Your Lifestyle in the Heart of Cairo",
     "unit_count": 6,
     "dominant_location": "Cairo"
   },
   {
     "cluster_id": 2,
-    "name": "Sea Breeze Elite",
-    "age_range": "35-50",
-    "income_level": "High Net Worth (EGP 100K-250K/month)",
-    "description": "This persona leads a luxurious lifestyle, often traveling and enjoying exclusive experiences, and is looking for a premium seaside property to serve as a summer home or investment opportunity. They value high-end finishes, ample space, and breathtaking sea views, and are willing to pay a premium for the best",
+    "name": "Aurum Coastals",
+    "age_range": "45-60",
+    "income_level": "EGP 250,000 - 500,000 per month",
+    "description": "Aurum Coastals are mature, high-net-worth individuals seeking a luxurious retreat in the North Coast to escape the city's chaos and indulge in their love for the sea, they desire an ultra-luxury unit that offers unparalleled sea views and exceptional finishes. They value sophistication, elegance, and a sense of community, looking for a property that reflects their refined taste and provides a unique living experience.",
     "motivations": [
-      "Prestige and status",
-      "Luxury and comfort",
-      "Investment and rental income"
+      "Prestige and social standing",
+      "Unparalleled sea views",
+      "Exclusive community"
     ],
     "preferred_channels": [
-      "Social media ads",
-      "Influencer partnerships",
-      "High-end property magazines"
+      "High-end print magazines",
+      "Luxury lifestyle events",
+      "Targeted online ads"
     ],
-    "budget_range": "EGP 6M - 10M",
-    "key_message": "Experience Ultra-Luxury Living on the North Coast: Unparalleled Sea Views and Unmatched Amenities",
+    "budget_range": "EGP 6,800,000 - 9,200,000",
+    "key_message": "Experience the Pinnacle of Coastal Luxury",
     "unit_count": 5,
     "dominant_location": "North Coast"
   },
   {
     "cluster_id": 3,
-    "name": "Cairo Luxury Seeker",
-    "age_range": "35-50",
-    "income_level": "High Net Worth (EGP 100K-250K/month)",
-    "description": "This persona leads a high-end lifestyle, valuing exclusivity and prestige, and is looking for a luxurious property in Cairo that reflects their social status. They prioritize spaciousness, premium finishes, and a prime city view, seeking a home that serves as a symbol of their success and provides a comfortable living space for their family",
+    "name": "Cairo Pulse",
+    "age_range": "25-35",
+    "income_level": "EGP 80,000 - 150,000 per month",
+    "description": "Cairo Pulse are young, ambitious entrepreneurs and professionals who crave a vibrant city lifestyle, seeking a luxurious urban retreat that reflects their dynamic personality and provides a unique living experience. They want a stylish and modern unit in the heart of Cairo, with breathtaking city views and unparalleled access to the city's entertainment and cultural scene.",
     "motivations": [
-      "Prestige and social status",
-      "Luxurious living experience",
-      "Prime location and city view"
+      "Proximity to business hubs",
+      "Access to nightlife and entertainment",
+      "Prestige and social status"
     ],
     "preferred_channels": [
-      "Social media ads",
-      "High-end property magazines",
-      "Word-of-mouth referrals"
+      "Social media",
+      "Influencer marketing",
+      "Exclusive events"
     ],
-    "budget_range": "EGP 4M - 6.5M",
-    "key_message": "Experience the epitome of luxury living in Cairo's most coveted locations",
+    "budget_range": "EGP 4,100,000 - 6,200,000",
+    "key_message": "Elevate Your City Experience",
     "unit_count": 4,
     "dominant_location": "Cairo"
   },
   {
     "cluster_id": 4,
-    "name": "Cairo Aspirer",
-    "age_range": "28-38",
-    "income_level": "Upper Middle Class (EGP 30K-60K/month)",
-    "description": "This persona is a young, urban professional seeking a comfortable and convenient living space in the heart of Cairo, with a desire to own a property that reflects their growing success. They are looking for a standard yet modern home with a city view, where they can enjoy the vibrant city life and easily access work, entertainment, and social opportunities.",
+    "name": "Golden Nesters",
+    "age_range": "40-55",
+    "income_level": "EGP 50,000 - 100,000 per month",
+    "description": "Golden Nesters are middle-aged, established individuals seeking a comfortable and secure living space in Cairo, where they can enjoy their golden years with their loved ones. They want a standard yet cozy unit with a city view, providing them with a sense of comfort and familiarity",
     "motivations": [
-      "proximity to work and amenities",
-      "city lifestyle and entertainment",
-      "investment and asset growth"
+      "Proximity to family and friends",
+      "Affordability and value for money",
+      "Low-maintenance living"
     ],
     "preferred_channels": [
-      "social media",
-      "online property portals",
-      "referrals from friends and family"
+      "Facebook",
+      "Local newspapers",
+      "Word of mouth"
     ],
-    "budget_range": "EGP 1M - 2M",
-    "key_message": "Own Your Dream Home in the Heart of Cairo, Starting from EGP 750,000",
+    "budget_range": "EGP 750,000 - 1,800,000",
+    "key_message": "Find your perfect haven in the heart of Cairo",
     "unit_count": 5,
     "dominant_location": "Cairo"
   }
