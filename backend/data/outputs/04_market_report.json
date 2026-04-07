@@ -1,0 +1,54 @@
+{
+  "demand_trends": {
+    "Cairo": "Cairo's real estate market shows strong demand in New Cairo, Sheikh Zayed, and 6th of October, driven by young professionals seeking affordable units. Demand peaks in September and January for Cairo properties.",
+    "North Coast": "North Coast properties see 65% of annual sales in Q2-Q3, with luxury sea view units above EGP 5M targeting high-net-worth investors and families. Buyers are typically aged 35-55 in the upper-income segment.",
+    "overall": "The overall market direction is towards luxury and premium properties, with a focus on prime locations, modern amenities, and flexible payment plans."
+  },
+  "competitor_insights": [
+    "Top competitors such as Palm Hills, SODIC, and Emaar Misr have a strong brand presence and diverse portfolio, but there is an opportunity to differentiate through flexible payment plans and unique amenities.",
+    "Developers can highlight their track record of delivery and reputation to build trust with buyers, who are increasingly concerned about these factors.",
+    "There is a gap in the market for developers who can offer a better price-to-value ratio, earlier delivery dates, and social proof through testimonials."
+  ],
+  "channel_recommendations": {
+    "Sea Breeze Elite": {
+      "primary": "LinkedIn",
+      "secondary": "Instagram",
+      "tertiary": "WhatsApp",
+      "rationale": "Targeting high-net-worth individuals and corporate executives",
+      "content_type": "Thought leadership and investment analysis",
+      "estimated_cpl": "EGP 500-800"
+    },
+    "Cairo Elite": {
+      "primary": "Instagram",
+      "secondary": "Facebook",
+      "tertiary": "Google Ads",
+      "rationale": "Targeting upper-class individuals with a focus on prestige and social status",
+      "content_type": "Luxury lifestyle and property showcases",
+      "estimated_cpl": "EGP 200-500"
+    },
+    "Cairo Luxury Seeker": {
+      "primary": "Instagram",
+      "secondary": "Facebook",
+      "tertiary": "Google Ads",
+      "rationale": "Targeting high-net-worth individuals with a focus on luxury and prestige",
+      "content_type": "Luxury lifestyle and property showcases",
+      "estimated_cpl": "EGP 200-500"
+    },
+    "Cairo Aspirer": {
+      "primary": "Facebook",
+      "secondary": "Instagram",
+      "tertiary": "Google Ads",
+      "rationale": "Targeting upper-middle-class individuals with a focus on affordability and city lifestyle",
+      "content_type": "Property listings and promotions",
+      "estimated_cpl": "EGP 100-300"
+    }
+  },
+  "market_opportunity": "The biggest market opportunity right now is in the luxury and premium segments, where developers can capitalize on the demand for high-end properties with unique amenities and flexible payment plans. Additionally, there is a growing demand for affordable units in prime locations, driven by young professionals and upper-middle-class individuals.",
+  "seasonal_insights": "Campaigns should be timed to coincide with peak demand periods, such as September and January for Cairo properties, and Q2-Q3 for North Coast properties. The Cityscape Egypt exhibition in October is also a key event to target corporate buyers and senior executives.",
+  "rag_context": {
+    "Sea Breeze Elite": "[North Coast Real Estate Trends 2025]\nNorth Coast properties see 65% of annual sales in Q2-Q3 (April-September summer season). Luxury sea view units above EGP 5M target high-net-worth investors and families. Buyers are typically aged 35-55 in the upper-income segment. Instagram Reels and YouTube ads drive highest engagement. WhatsApp campaigns achieve 40% open rates for this segment. Cityscape Egy",
+    "Cairo Elite": "[Cairo Real Estate Market Overview 2025]\nCairo's real estate market shows strong demand in New Cairo, Sheikh Zayed, and 6th of October. Young professionals aged 25-35 drive demand for affordable units priced EGP 800K-2.5M. The market favors 1-3 bedroom units with modern amenities and low down payments. Instagram and Facebook deliver 3x higher conversion than traditional channels. Google Ads perfor",
+    "Cairo Luxury Seeker": "[Cairo Real Estate Market Overview 2025]\nCairo's real estate market shows strong demand in New Cairo, Sheikh Zayed, and 6th of October. Young professionals aged 25-35 drive demand for affordable units priced EGP 800K-2.5M. The market favors 1-3 bedroom units with modern amenities and low down payments. Instagram and Facebook deliver 3x higher conversion than traditional channels. Google Ads perfor",
+    "Cairo Aspirer": "[Cairo Real Estate Market Overview 2025]\nCairo's real estate market shows strong demand in New Cairo, Sheikh Zayed, and 6th of October. Young professionals aged 25-35 drive demand for affordable units priced EGP 800K-2.5M. The market favors 1-3 bedroom units with modern amenities and low down payments. Instagram and Facebook deliver 3x higher conversion than traditional channels. Google Ads perfor"
+  }
+}

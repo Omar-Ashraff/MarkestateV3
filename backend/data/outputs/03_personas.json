@@ -1,0 +1,107 @@
+[
+  {
+    "cluster_id": 0,
+    "name": "Sea Breeze Elite",
+    "age_range": "35-50",
+    "income_level": "High Net Worth (EGP 100K-250K/month)",
+    "description": "This persona leads a luxurious lifestyle, often traveling and enjoying high-end experiences, and is looking for a premium seaside property to serve as a summer getaway or a profitable rental investment. They value exclusivity, stunning sea views, and top-notch amenities, and are willing to pay a premium for them.",
+    "motivations": [
+      "Luxury and exclusivity",
+      "Profitable investment opportunity",
+      "Unparalleled sea views"
+    ],
+    "preferred_channels": [
+      "Social media ads",
+      "Influencer marketing",
+      "High-end real estate magazines"
+    ],
+    "budget_range": "EGP 2.5M - 6.5M",
+    "key_message": "Own a Piece of Paradise: Luxury Sea-Facing Units in the North Coast",
+    "unit_count": 10,
+    "dominant_location": "North Coast"
+  },
+  {
+    "cluster_id": 1,
+    "name": "Cairo Elite",
+    "age_range": "35-50",
+    "income_level": "Upper Class (EGP 80K-150K/month)",
+    "description": "This persona leads a luxurious lifestyle, valuing premium quality and exclusivity, and is looking for a high-end property in a prime Cairo location to match their status. They prioritize a serene and private living environment, such as a garden view, to escape the city's hustle and bustle.",
+    "motivations": [
+      "Prestige and social status",
+      "Luxurious living experience",
+      "Secure investment opportunity"
+    ],
+    "preferred_channels": [
+      "Social media ads",
+      "Influencer marketing",
+      "High-end property exhibitions"
+    ],
+    "budget_range": "EGP 2M - 4M",
+    "key_message": "Experience the epitome of luxury living in Cairo's most exclusive garden-view properties",
+    "unit_count": 6,
+    "dominant_location": "Cairo"
+  },
+  {
+    "cluster_id": 2,
+    "name": "Sea Breeze Elite",
+    "age_range": "35-50",
+    "income_level": "High Net Worth (EGP 100K-250K/month)",
+    "description": "This persona leads a luxurious lifestyle, often traveling and enjoying exclusive experiences, and is looking for a premium seaside property to serve as a summer home or investment opportunity. They value high-end finishes, ample space, and breathtaking sea views, and are willing to pay a premium for the best",
+    "motivations": [
+      "Prestige and status",
+      "Luxury and comfort",
+      "Investment and rental income"
+    ],
+    "preferred_channels": [
+      "Social media ads",
+      "Influencer partnerships",
+      "High-end property magazines"
+    ],
+    "budget_range": "EGP 6M - 10M",
+    "key_message": "Experience Ultra-Luxury Living on the North Coast: Unparalleled Sea Views and Unmatched Amenities",
+    "unit_count": 5,
+    "dominant_location": "North Coast"
+  },
+  {
+    "cluster_id": 3,
+    "name": "Cairo Luxury Seeker",
+    "age_range": "35-50",
+    "income_level": "High Net Worth (EGP 100K-250K/month)",
+    "description": "This persona leads a high-end lifestyle, valuing exclusivity and prestige, and is looking for a luxurious property in Cairo that reflects their social status. They prioritize spaciousness, premium finishes, and a prime city view, seeking a home that serves as a symbol of their success and provides a comfortable living space for their family",
+    "motivations": [
+      "Prestige and social status",
+      "Luxurious living experience",
+      "Prime location and city view"
+    ],
+    "preferred_channels": [
+      "Social media ads",
+      "High-end property magazines",
+      "Word-of-mouth referrals"
+    ],
+    "budget_range": "EGP 4M - 6.5M",
+    "key_message": "Experience the epitome of luxury living in Cairo's most coveted locations",
+    "unit_count": 4,
+    "dominant_location": "Cairo"
+  },
+  {
+    "cluster_id": 4,
+    "name": "Cairo Aspirer",
+    "age_range": "28-38",
+    "income_level": "Upper Middle Class (EGP 30K-60K/month)",
+    "description": "This persona is a young, urban professional seeking a comfortable and convenient living space in the heart of Cairo, with a desire to own a property that reflects their growing success. They are looking for a standard yet modern home with a city view, where they can enjoy the vibrant city life and easily access work, entertainment, and social opportunities.",
+    "motivations": [
+      "proximity to work and amenities",
+      "city lifestyle and entertainment",
+      "investment and asset growth"
+    ],
+    "preferred_channels": [
+      "social media",
+      "online property portals",
+      "referrals from friends and family"
+    ],
+    "budget_range": "EGP 1M - 2M",
+    "key_message": "Own Your Dream Home in the Heart of Cairo, Starting from EGP 750,000",
+    "unit_count": 5,
+    "dominant_location": "Cairo"
+  }
+]

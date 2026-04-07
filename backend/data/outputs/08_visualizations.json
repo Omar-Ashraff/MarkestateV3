@@ -1,0 +1,176 @@
+{
+  "cluster_chart": {
+    "type": "bar",
+    "title": "Unit Distribution by Cluster",
+    "labels": [
+      "Cluster 0",
+      "Cluster 1",
+      "Cluster 2",
+      "Cluster 3",
+      "Cluster 4"
+    ],
+    "data": [
+      10,
+      6,
+      5,
+      4,
+      5
+    ],
+    "colors": [
+      "#7B1535",
+      "#C4A35A",
+      "#2B5797",
+      "#2B7A3A"
+    ],
+    "silhouette_score": 0.454,
+    "db_score": 0.666
+  },
+  "persona_chart": {
+    "type": "pie",
+    "title": "Buyer Persona Segmentation",
+    "labels": [
+      "Sea Breeze Elite",
+      "Cairo Elite",
+      "Sea Breeze Elite",
+      "Cairo Luxury Seeker",
+      "Cairo Aspirer"
+    ],
+    "data": [
+      10,
+      6,
+      5,
+      4,
+      5
+    ],
+    "colors": [
+      "#7B1535",
+      "#C4A35A",
+      "#2B5797",
+      "#2B7A3A"
+    ]
+  },
+  "funnel_chart": {
+    "type": "funnel",
+    "title": "Customer Conversion Funnel (Optimised)",
+    "stages": [
+      "Market Reach",
+      "Aware",
+      "Interested",
+      "Considering",
+      "Converted"
+    ],
+    "values": [
+      4500,
+      450,
+      202,
+      81,
+      36
+    ]
+  },
+  "revenue_chart": {
+    "type": "line",
+    "title": "Cumulative Revenue Forecast",
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "baseline": [
+      3185750,
+      6371500,
+      9557250,
+      12743000,
+      15928750,
+      19114500,
+      22300250,
+      25486000
+    ],
+    "optimised": [
+      19472897,
+      39662588,
+      60569072,
+      82192350,
+      104532422,
+      127589288,
+      151362947,
+      152916000
+    ],
+    "x_label": "Campaign Week",
+    "y_label": "Revenue (EGP)"
+  },
+  "channel_chart": {
+    "type": "donut",
+    "title": "Budget Allocation by Channel",
+    "labels": [
+      "LinkedIn",
+      "Instagram",
+      "WhatsApp",
+      "WhatsApp/Email",
+      "Facebook",
+      "Google Ads"
+    ],
+    "data": [
+      16,
+      34,
+      8,
+      10,
+      20,
+      12
+    ],
+    "colors": [
+      "#7B1535",
+      "#C4A35A",
+      "#2B5797",
+      "#2B7A3A",
+      "#8B4513"
+    ]
+  },
+  "scenario_chart": {
+    "type": "grouped_bar",
+    "title": "Scenario Comparison: Baseline vs Optimised",
+    "categories": [
+      "Units Sold",
+      "Leads",
+      "ROI %"
+    ],
+    "baseline": [
+      6,
+      150,
+      35
+    ],
+    "optimised": [
+      36,
+      450,
+      300
+    ]
+  },
+  "priority_chart": {
+    "type": "horizontal_bar",
+    "title": "Top Priority Units for Campaign",
+    "labels": [
+      "U006 – Hacienda White",
+      "U026 – Fouka Bay",
+      "U008 – La Vista Ray",
+      "U004 – Marassi",
+      "U016 – Riviera Beach",
+      "U002 – Hacienda Bay",
+      "U024 – Caesar Bay",
+      "U012 – Silver Sands"
+    ],
+    "data": [
+      95,
+      92,
+      90,
+      88,
+      85,
+      82,
+      80,
+      78
+    ]
+  }
+}

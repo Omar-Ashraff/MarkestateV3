@@ -1,0 +1,67 @@
+{
+  "units_analyzed": 30,
+  "roi": "300%",
+  "conversion_rate": "8%",
+  "revenue_forecast": "EGP 153M",
+  "cpa": "EGP 159,288",
+  "total_leads_projected": 450,
+  "total_sales_projected": 36,
+  "campaign_weeks": 8,
+  "narrative": "This campaign projection means that out of the 30 units being marketed, approximately 2.4 units are expected to be sold, resulting in a significant return on investment of 300% and generating a substantial revenue of EGP 152.9M. In simpler terms, for every pound invested in the campaign, the developer can expect to earn three pounds back, indicating a highly effective and profitable marketing strategy for the properties in Cairo and the North Coast.",
+  "baseline": {
+    "label": "Baseline (Manual Marketing)",
+    "units_sold": 6,
+    "revenue": 25486000,
+    "roi": 0.35,
+    "cpa": 424767,
+    "conversion_rate": 0.04,
+    "leads": 150
+  },
+  "optimised": {
+    "label": "Optimised (MARKESTATE AI)",
+    "units_sold": 36,
+    "revenue": 152916000,
+    "roi": 3.0,
+    "cpa": 159288,
+    "conversion_rate": 0.08,
+    "leads": 450
+  },
+  "weekly_revenue_forecast": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "baseline": [
+      3185750,
+      6371500,
+      9557250,
+      12743000,
+      15928750,
+      19114500,
+      22300250,
+      25486000
+    ],
+    "optimised": [
+      19472897,
+      39662588,
+      60569072,
+      82192350,
+      104532422,
+      127589288,
+      151362947,
+      152916000
+    ]
+  },
+  "lift_summary": {
+    "conversion_lift": "+100%",
+    "roi_lift": "+757%",
+    "revenue_lift": "+500%",
+    "lead_volume": "450 targeted leads"
+  }
+}

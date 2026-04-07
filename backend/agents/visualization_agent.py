@@ -1,36 +1,35 @@
 """
 Visualization Agent
 -------------------
-Converts the aggregated pipeline result into chart-ready JSON dicts
-that the React frontend can render directly.
-
-No matplotlib — all output is plain JSON-serialisable Python structures.
+Converts the pipeline results into chart-ready JSON that the React
+frontend can render directly. No matplotlib — pure Python dicts.
 """
 
 
 class VisualizationAgent:
 
     def run(self, result: dict) -> dict:
-        clusters   = result.get("clusters",      [])
-        personas   = result.get("personas",       [])
-        analytics  = result.get("analytics",      {})
-        strategies = result.get("strategies",     [])
-        campaign   = result.get("campaign_plan",  {})
+        clusters   = result.get("clusters",     [])
+        personas   = result.get("personas",     [])
+        analytics  = result.get("analytics",    {})
+        strategies = result.get("strategies",   [])
+        campaign   = result.get("campaign_plan", {})
 
         return {
-            "cluster_chart":   self._cluster_distribution(clusters),
-            "persona_chart":   self._persona_distribution(personas),
-            "funnel_chart":    self._conversion_funnel(analytics),
-            "revenue_chart":   self._revenue_forecast(analytics),
-            "channel_chart":   self._channel_allocation(strategies),
-            "scenario_chart":  self._scenario_comparison(analytics),
-            "priority_chart":  self._unit_priority(campaign),
+            "cluster_chart":  self._cluster_distribution(clusters),
+            "persona_chart":  self._persona_distribution(personas),
+            "funnel_chart":   self._conversion_funnel(analytics),
+            "revenue_chart":  self._revenue_forecast(analytics),
+            "channel_chart":  self._channel_allocation(strategies),
+            "scenario_chart": self._scenario_comparison(analytics),
+            "priority_chart": self._unit_priority(campaign),
         }
 
-    # ─────────────────────────────────────────────────────────────────────────
+    # ── Chart builders ────────────────────────────────────────────────────────
 
     @staticmethod
     def _cluster_distribution(clusters: list) -> dict:
+        """Bar chart: how many units are in each cluster."""
         return {
             "type":             "bar",
             "title":            "Unit Distribution by Cluster",
@@ -43,6 +42,7 @@ class VisualizationAgent:
 
     @staticmethod
     def _persona_distribution(personas: list) -> dict:
+        """Pie chart: unit count per buyer persona."""
         return {
             "type":   "pie",
             "title":  "Buyer Persona Segmentation",
@@ -53,23 +53,25 @@ class VisualizationAgent:
 
     @staticmethod
     def _conversion_funnel(analytics: dict) -> dict:
-        total = analytics.get("total_leads_projected", 1000)
-        sales = analytics.get("total_sales_projected",   56)
+        """Funnel chart: market reach → converted buyers."""
+        total_leads = analytics.get("total_leads_projected", 1000)
+        total_sales = analytics.get("total_sales_projected",   56)
         return {
             "type":   "funnel",
             "title":  "Customer Conversion Funnel (Optimised)",
             "stages": ["Market Reach", "Aware", "Interested", "Considering", "Converted"],
             "values": [
-                total * 10,
-                total,
-                int(total * 0.45),
-                int(total * 0.18),
-                sales,
+                total_leads * 10,
+                total_leads,
+                int(total_leads * 0.45),
+                int(total_leads * 0.18),
+                total_sales,
             ],
         }
 
     @staticmethod
     def _revenue_forecast(analytics: dict) -> dict:
+        """Line chart: cumulative revenue week by week."""
         forecast = analytics.get("weekly_revenue_forecast", {})
         return {
             "type":      "line",
@@ -83,6 +85,7 @@ class VisualizationAgent:
 
     @staticmethod
     def _channel_allocation(strategies: list) -> dict:
+        """Donut chart: average budget split across channels."""
         if not strategies:
             return {
                 "type":   "donut",
@@ -93,9 +96,9 @@ class VisualizationAgent:
             }
         totals: dict = {}
         for s in strategies:
-            for ch, pct in s.get("budget_allocation", {}).items():
-                totals[ch] = totals.get(ch, 0) + pct
-        n = len(strategies)
+            for channel, pct in s.get("budget_allocation", {}).items():
+                totals[channel] = totals.get(channel, 0) + pct
+        n        = len(strategies)
         averaged = {ch: round(v / n) for ch, v in totals.items()}
         return {
             "type":   "donut",
@@ -107,6 +110,7 @@ class VisualizationAgent:
 
     @staticmethod
     def _scenario_comparison(analytics: dict) -> dict:
+        """Grouped bar chart: Baseline vs Optimised on key metrics."""
         base = analytics.get("baseline",  {})
         opt  = analytics.get("optimised", {})
         return {
@@ -127,13 +131,11 @@ class VisualizationAgent:
 
     @staticmethod
     def _unit_priority(campaign: dict) -> dict:
+        """Horizontal bar chart: top 8 units ranked by marketing score."""
         priority = campaign.get("priority_units", [])[:8]
         return {
             "type":   "horizontal_bar",
             "title":  "Top Priority Units for Campaign",
-            "labels": [
-                f"{u.get('unit_id','?')} – {u.get('project','?')}"
-                for u in priority
-            ],
+            "labels": [f"{u.get('unit_id','?')} – {u.get('project','?')}" for u in priority],
             "data":   [round(u.get("priority_score", 0) * 100) for u in priority],
         }

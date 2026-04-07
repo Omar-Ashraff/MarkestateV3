@@ -3,14 +3,28 @@ import styles from './Demo.module.css'
 import { runPipeline, getPipelineStatus, getPipelineResult, checkHealth } from '../api'
 
 const STEPS = [
-  { key: 'ingestion',     label: 'Ingestion Agent',      desc: 'Clean & validate dataset',        num: '01' },
-  { key: 'clustering',    label: 'Clustering Agent',      desc: 'K-Means segmentation (k=4)',      num: '02' },
-  { key: 'persona',       label: 'Persona Agent',         desc: 'LLM buyer persona generation',    num: '03' },
-  { key: 'channel',       label: 'Research Agent (RAG)',  desc: 'TF-IDF market intelligence',      num: '04' },
-  { key: 'strategy',      label: 'Strategy Agent',        desc: 'Ad copy & messaging angles',      num: '05' },
-  { key: 'campaign',      label: 'Planning Agent',        desc: 'Weekly schedule & unit priority', num: '06' },
-  { key: 'analytics',     label: 'Analytics Agent',       desc: 'ROI & conversion projections',    num: '07' },
-  { key: 'visualization', label: 'Visualization Agent',   desc: 'Chart-ready dashboard data',      num: '08' },
+  { key: 'ingestion',     label: 'Ingestion Agent',      desc: 'Cleans, validates & normalizes your dataset',       num: '01', icon: '⬆' },
+  { key: 'clustering',    label: 'Clustering Agent',      desc: 'K-Means segmentation into buyer groups',           num: '02', icon: '⬡' },
+  { key: 'persona',       label: 'Persona Agent',         desc: 'LLM-powered buyer persona generation',             num: '03', icon: '◎' },
+  { key: 'channel',       label: 'Research Agent (RAG)',   desc: 'TF-IDF market intelligence & benchmarking',        num: '04', icon: '◉' },
+  { key: 'strategy',      label: 'Strategy Agent',        desc: 'Ad copy, messaging angles & channel mix',          num: '05', icon: '◆' },
+  { key: 'campaign',      label: 'Planning Agent',        desc: 'Weekly schedule & unit priority ranking',           num: '06', icon: '▣' },
+  { key: 'analytics',     label: 'Analytics Agent',       desc: 'ROI, revenue & conversion projections',            num: '07', icon: '◑' },
+  { key: 'visualization', label: 'Visualization Agent',   desc: 'Chart-ready dashboard data & reports',             num: '08', icon: '◐' },
+]
+
+const HOW_STEPS = [
+  { num: '01', icon: '📂', title: 'Upload Data', desc: 'Drop your CSV or Excel file with real estate unit listings' },
+  { num: '02', icon: '⚡', title: 'AI Processing', desc: '8 specialized agents analyze, cluster, and strategize' },
+  { num: '03', icon: '🎯', title: 'Get Insights', desc: 'Personas, campaigns, ad copies & analytics — all generated' },
+  { num: '04', icon: '🚀', title: 'Launch Ready', desc: 'Export your campaign plan with ROI projections & budgets' },
+]
+
+const HERO_CARDS = [
+  { icon: '🧠', label: 'AI Clustering', desc: 'K-Means + Silhouette scoring' },
+  { icon: '👤', label: 'Buyer Personas', desc: 'LLM-generated profiles' },
+  { icon: '📊', label: 'ROI Analytics', desc: 'Revenue & conversion forecast' },
+  { icon: '📱', label: 'Ad Creative', desc: 'Ready-to-publish content' },
 ]
 
 export default function Demo() {
@@ -101,20 +115,58 @@ export default function Demo() {
 
       {/* ── Hero ───────────────────────────────────────────────── */}
       <div className={styles.hero}>
-        <div className={styles.tag}>Live Pipeline</div>
-        <h2 className={styles.title}>RUN THE <span className={styles.accent}>PIPELINE</span></h2>
-        <p className={styles.subtitle}>
-          Upload your real estate CSV and watch all 8 AI agents process it in real-time —
-          from raw data to campaign plan, personas, and analytics.
-        </p>
-        <div className={styles.healthRow}>
-          <button className={styles.healthBtn} onClick={pingBackend}>Check Backend</button>
-          {backendStatus === 'ok'   && <span className={styles.healthOk}>● Backend connected</span>}
-          {backendStatus === 'fail' && (
-            <span className={styles.healthFail}>
-              ● Backend offline — run <code>uvicorn main:app --reload</code>
-            </span>
-          )}
+        <div className={styles.heroInner}>
+          <div className={styles.heroText}>
+            <div className={styles.tag}>
+              <span className={styles.tagDot} />
+              Live Pipeline Demo
+            </div>
+            <h2 className={styles.title}>RUN THE <span className={styles.accent}>PIPELINE</span></h2>
+            <p className={styles.subtitle}>
+              Upload your real estate CSV and watch all 8 AI agents process it in real-time —
+              from raw data to campaign plan, buyer personas, and full analytics dashboard.
+            </p>
+            <div className={styles.healthRow}>
+              <button className={styles.healthBtn} onClick={pingBackend}>Check Backend</button>
+              {backendStatus === 'ok'   && <span className={styles.healthOk}>● Backend connected</span>}
+              {backendStatus === 'fail' && (
+                <span className={styles.healthFail}>
+                  ● Backend offline — run <code>uvicorn main:app --reload</code>
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Floating capability cards */}
+          <div className={styles.heroVisual}>
+            <div className={styles.floatingGrid}>
+              {HERO_CARDS.map((card, i) => (
+                <div key={i} className={styles.floatCard}>
+                  <span className={styles.floatCardIcon}>{card.icon}</span>
+                  <div className={styles.floatCardLabel}>{card.label}</div>
+                  <div className={styles.floatCardDesc}>{card.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── How it works ───────────────────────────────────────── */}
+      <div className={styles.howItWorks}>
+        <div className={styles.howTitle}>How It Works</div>
+        <div className={styles.stepsRow}>
+          {HOW_STEPS.map((step, i) => (
+            <div key={i} className={styles.stepCard}>
+              <div className={styles.stepCardNum}>{step.num}</div>
+              <span className={styles.stepCardIcon}>{step.icon}</span>
+              <div className={styles.stepCardTitle}>{step.title}</div>
+              <div className={styles.stepCardDesc}>{step.desc}</div>
+              {i < HOW_STEPS.length - 1 && (
+                <span className={styles.stepCardArrow}>→</span>
+              )}
+            </div>
+          ))}
         </div>
       </div>
 
@@ -300,7 +352,7 @@ function Results({ result }) {
 /* ── Overview ─────────────────────────────────────────────────── */
 function OverviewTab({ analytics, clusters, campaign, lift, base, opt, visualizations }) {
   const kpis = [
-    { label: 'Clusters Found',   val: clusters.length,                   note: 'K-Means k=4',              color: '#7B1535' },
+    { label: 'Clusters Found',   val: clusters.length,                   note: 'buyer segments',           color: '#7B1535' },
     { label: 'Units Analyzed',   val: analytics.units_analyzed ?? '—',   note: 'properties ingested',      color: '#8B6914' },
     { label: 'Projected ROI',    val: analytics.roi ?? '—',              note: 'AI-optimised scenario',     color: '#1A3A5C' },
     { label: 'Conversion Rate',  val: analytics.conversion_rate ?? '—',  note: 'vs 4% baseline',           color: '#2B4A3A' },
@@ -332,6 +384,14 @@ function OverviewTab({ analytics, clusters, campaign, lift, base, opt, visualiza
   const chanData     = channelChart.data   || []
   const chanMax      = Math.max(...chanData, 1)
 
+  // Cluster distribution
+  const clusterChart  = visualizations.cluster_chart || {}
+  const clsLabels     = clusterChart.labels || clusters.map((_, i) => `Cluster ${i}`)
+  const clsData       = clusterChart.data   || clusters.map(c => c.size || 0)
+  const clsColors     = clusterChart.colors || ['#7B1535', '#C4A35A', '#2B5797', '#2B7A3A']
+  const clsMax        = Math.max(...clsData, 1)
+  const clsSil        = clusterChart.silhouette_score ?? (clusters[0]?.silhouette_score)
+
   // Revenue sparkline
   const forecast   = analytics.weekly_revenue_forecast || {}
   const optVals    = forecast.optimised || []
@@ -356,6 +416,14 @@ function OverviewTab({ analytics, clusters, campaign, lift, base, opt, visualiza
           </div>
         ))}
       </div>
+
+      {/* AI Narrative */}
+      {analytics.narrative && (
+        <div className={styles.narrativeBox}>
+          <span className={styles.narrativeIcon}>💡</span>
+          <p className={styles.narrativeText}>{analytics.narrative}</p>
+        </div>
+      )}
 
       {/* Lift badges */}
       {Object.keys(lift).length > 0 && (
@@ -435,6 +503,38 @@ function OverviewTab({ analytics, clusters, campaign, lift, base, opt, visualiza
                     <div className={styles.chanFill} style={{ width: `${(pct / chanMax) * 100}%` }} />
                   </div>
                   <span className={styles.chanPct}>{pct}%</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Cluster distribution */}
+      {clsData.length > 0 && (
+        <div className={styles.clusterSection}>
+          <div className={styles.sectionTitle}>
+            Buyer Segment Distribution
+            {clsSil != null && (
+              <span className={styles.sectionBadge}>
+                Silhouette {clsSil} — {clsSil >= 0.5 ? 'strong' : clsSil >= 0.3 ? 'fair' : 'weak'} separation
+              </span>
+            )}
+          </div>
+          <div className={styles.clusterBars}>
+            {clsData.map((count, i) => {
+              const personaName = clusters[i]?.name || clsLabels[i] || `Segment ${i + 1}`
+              const pct = Math.round((count / clsMax) * 100)
+              return (
+                <div key={i} className={styles.clusterBarRow}>
+                  <span className={styles.clusterBarLabel}>{personaName}</span>
+                  <div className={styles.clusterBarTrack}>
+                    <div
+                      className={styles.clusterBarFill}
+                      style={{ width: `${Math.max(pct, 4)}%`, background: clsColors[i % clsColors.length] }}
+                    />
+                  </div>
+                  <span className={styles.clusterBarVal}>{count} units</span>
                 </div>
               )
             })}
@@ -524,24 +624,42 @@ function PersonasTab({ personas }) {
 
 /* ── Market Intel ──────────────────────────────────────────────── */
 function MarketTab({ market }) {
-  const chRecs       = market.channel_recommendations || {}
-  const demandTrends = market.demand_trends           || ''
-  const opportunity  = market.market_opportunity      || ''
-  const seasonal     = market.seasonal_insights       || ''
-  const competitors  = market.competitor_insights     || ''
+  const chRecs      = market.channel_recommendations || {}
+  const opportunity = market.market_opportunity      || ''
+  const seasonal    = market.seasonal_insights       || ''
+  const competitors = market.competitor_insights     || []
+
+  // demand_trends comes as {Cairo, "North Coast", overall} object or plain string
+  const demandRaw     = market.demand_trends || {}
+  const demandIsObj   = typeof demandRaw === 'object' && !Array.isArray(demandRaw)
+  const demandEntries = demandIsObj ? Object.entries(demandRaw) : []
+  const demandStr     = typeof demandRaw === 'string' ? demandRaw : ''
+  const ICON_MAP      = { cairo: '🏙', 'north coast': '🏖', overall: '📊' }
 
   return (
     <div className={styles.marketTab}>
 
       {/* Summary cards */}
       <div className={styles.marketSummaryGrid}>
-        {demandTrends && (
-          <div className={styles.marketCard}>
-            <div className={styles.marketCardIcon}>📈</div>
-            <div className={styles.marketCardTitle}>Demand Trends</div>
-            <div className={styles.marketCardBody}>{demandTrends}</div>
-          </div>
-        )}
+        {/* Demand trends — each sub-market gets its own card */}
+        {demandEntries.length > 0
+          ? demandEntries.map(([key, text]) => (
+              <div key={key} className={styles.marketCard}>
+                <div className={styles.marketCardIcon}>{ICON_MAP[key.toLowerCase()] || '📈'}</div>
+                <div className={styles.marketCardTitle}>
+                  {key === 'overall' ? 'Overall Market Direction' : `${key} — Demand`}
+                </div>
+                <div className={styles.marketCardBody}>{text}</div>
+              </div>
+            ))
+          : demandStr && (
+              <div className={styles.marketCard}>
+                <div className={styles.marketCardIcon}>📈</div>
+                <div className={styles.marketCardTitle}>Demand Trends</div>
+                <div className={styles.marketCardBody}>{demandStr}</div>
+              </div>
+            )
+        }
         {opportunity && (
           <div className={styles.marketCard}>
             <div className={styles.marketCardIcon}>🎯</div>
@@ -552,15 +670,27 @@ function MarketTab({ market }) {
         {seasonal && (
           <div className={styles.marketCard}>
             <div className={styles.marketCardIcon}>📅</div>
-            <div className={styles.marketCardTitle}>Seasonal Insights</div>
+            <div className={styles.marketCardTitle}>Seasonal Timing</div>
             <div className={styles.marketCardBody}>{seasonal}</div>
           </div>
         )}
-        {competitors && (
+        {/* Competitor insights — array of insight strings */}
+        {Array.isArray(competitors) && competitors.length > 0 && (
           <div className={styles.marketCard}>
             <div className={styles.marketCardIcon}>🔍</div>
             <div className={styles.marketCardTitle}>Competitor Landscape</div>
-            <div className={styles.marketCardBody}>{competitors}</div>
+            <ul className={styles.competitorList}>
+              {competitors.map((item, i) => (
+                <li key={i} className={styles.competitorItem}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {!Array.isArray(competitors) && competitors && (
+          <div className={styles.marketCard}>
+            <div className={styles.marketCardIcon}>🔍</div>
+            <div className={styles.marketCardTitle}>Competitor Landscape</div>
+            <div className={styles.marketCardBody}>{String(competitors)}</div>
           </div>
         )}
       </div>
@@ -582,8 +712,8 @@ function MarketTab({ market }) {
                     <div key={key} className={styles.chRecRow}>
                       <span className={styles.chRecRank} style={{ color }}>{rank}</span>
                       <span className={styles.chRecName}>{rec[key]}</span>
-                      {rec.cpl && key === 'primary' && (
-                        <span className={styles.chRecCpl}>CPL: {rec.cpl}</span>
+                      {(rec.estimated_cpl || rec.cpl) && key === 'primary' && (
+                        <span className={styles.chRecCpl}>Est. CPL: {rec.estimated_cpl || rec.cpl}</span>
                       )}
                     </div>
                   ) : null)}
@@ -597,19 +727,22 @@ function MarketTab({ market }) {
         </div>
       )}
 
-      {/* RAG context snippet if present */}
-      {market.rag_context && market.rag_context.length > 0 && (
-        <div className={styles.ragSection}>
-          <div className={styles.sectionTitle}>RAG Context Retrieved</div>
+      {/* RAG context — show as expandable snippets keyed by persona name */}
+      {market.rag_context && typeof market.rag_context === 'object' &&
+       Object.keys(market.rag_context).length > 0 && (
+        <details className={styles.ragDetails}>
+          <summary className={styles.ragSummary}>
+            Market Intelligence Sources (RAG)
+          </summary>
           <div className={styles.ragSnippets}>
-            {market.rag_context.slice(0, 3).map((snippet, i) => (
-              <div key={i} className={styles.ragSnippet}>
-                <div className={styles.ragIdx}>Source {i + 1}</div>
+            {Object.entries(market.rag_context).map(([personaName, snippet]) => (
+              <div key={personaName} className={styles.ragSnippet}>
+                <div className={styles.ragIdx}>{personaName}</div>
                 <div className={styles.ragText}>{snippet}</div>
               </div>
             ))}
           </div>
-        </div>
+        </details>
       )}
     </div>
   )

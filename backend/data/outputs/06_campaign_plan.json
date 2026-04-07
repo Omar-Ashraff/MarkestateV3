@@ -1,0 +1,197 @@
+{
+  "phase_structure": {
+    "phase_1": "Weeks 1-2: Introduction and Awareness",
+    "phase_2": "Weeks 3-4: Engagement and Consideration",
+    "phase_3": "Weeks 5-8: Conversion and Retention"
+  },
+  "weekly_schedule": [
+    {
+      "week": 1,
+      "theme": "Luxury Living",
+      "persona_focus": "Sea Breeze Elite",
+      "unit_ids": [
+        "U006",
+        "U026"
+      ],
+      "channels": [
+        "LinkedIn",
+        "Instagram"
+      ],
+      "action": "Launch targeted ads on LinkedIn and Instagram",
+      "content_type": "Image and Video",
+      "budget_percentage": 15
+    },
+    {
+      "week": 2,
+      "theme": "Luxury Living",
+      "persona_focus": "Cairo Elite",
+      "unit_ids": [
+        "U008",
+        "U004"
+      ],
+      "channels": [
+        "Instagram",
+        "Facebook"
+      ],
+      "action": "Share engaging content on Instagram and Facebook",
+      "content_type": "Image and Video",
+      "budget_percentage": 18
+    },
+    {
+      "week": 3,
+      "theme": "Ultra-Luxury Features",
+      "persona_focus": "Sea Breeze Elite",
+      "unit_ids": [
+        "U016",
+        "U002"
+      ],
+      "channels": [
+        "WhatsApp",
+        "Instagram"
+      ],
+      "action": "Send personalized messages on WhatsApp and share on Instagram",
+      "content_type": "Text and Image",
+      "budget_percentage": 12
+    },
+    {
+      "week": 4,
+      "theme": "Ultra-Luxury Features",
+      "persona_focus": "Cairo Luxury Seeker",
+      "unit_ids": [
+        "U024",
+        "U012"
+      ],
+      "channels": [
+        "Google Ads",
+        "Facebook"
+      ],
+      "action": "Run targeted Google Ads and share on Facebook",
+      "content_type": "Text and Image",
+      "budget_percentage": 10
+    },
+    {
+      "week": 5,
+      "theme": "Luxury Lifestyle",
+      "persona_focus": "Cairo Aspirer",
+      "unit_ids": [
+        "U027",
+        "U018"
+      ],
+      "channels": [
+        "Facebook",
+        "Instagram"
+      ],
+      "action": "Share aspirational content on Facebook and Instagram",
+      "content_type": "Image and Video",
+      "budget_percentage": 8
+    },
+    {
+      "week": 6,
+      "theme": "Luxury Lifestyle",
+      "persona_focus": "Sea Breeze Elite",
+      "unit_ids": [
+        "U006",
+        "U026"
+      ],
+      "channels": [
+        "LinkedIn",
+        "Instagram"
+      ],
+      "action": "Share exclusive offers on LinkedIn and Instagram",
+      "content_type": "Text and Image",
+      "budget_percentage": 12
+    },
+    {
+      "week": 7,
+      "theme": "Ultra-Luxury Experience",
+      "persona_focus": "Cairo Elite",
+      "unit_ids": [
+        "U008",
+        "U004"
+      ],
+      "channels": [
+        "Instagram",
+        "Facebook"
+      ],
+      "action": "Share immersive experiences on Instagram and Facebook",
+      "content_type": "Video and Image",
+      "budget_percentage": 10
+    },
+    {
+      "week": 8,
+      "theme": "Luxury Investment",
+      "persona_focus": "Cairo Luxury Seeker",
+      "unit_ids": [
+        "U016",
+        "U002"
+      ],
+      "channels": [
+        "Google Ads",
+        "LinkedIn"
+      ],
+      "action": "Run targeted Google Ads and share on LinkedIn",
+      "content_type": "Text and Image",
+      "budget_percentage": 15
+    }
+  ],
+  "priority_units": [
+    {
+      "unit_id": "U006",
+      "project": "Hacienda White",
+      "priority_score": 0.95,
+      "reason": "High demand and luxury features"
+    },
+    {
+      "unit_id": "U026",
+      "project": "Fouka Bay",
+      "priority_score": 0.92,
+      "reason": "Ultra-luxury features and sea view"
+    },
+    {
+      "unit_id": "U008",
+      "project": "La Vista Ray",
+      "priority_score": 0.9,
+      "reason": "Ultra-luxury features and sea view"
+    },
+    {
+      "unit_id": "U004",
+      "project": "Marassi",
+      "priority_score": 0.88,
+      "reason": "Ultra-luxury features and sea view"
+    },
+    {
+      "unit_id": "U016",
+      "project": "Riviera Beach",
+      "priority_score": 0.85,
+      "reason": "Ultra-luxury features and sea view"
+    },
+    {
+      "unit_id": "U002",
+      "project": "Hacienda Bay",
+      "priority_score": 0.82,
+      "reason": "Luxury features and sea view"
+    },
+    {
+      "unit_id": "U024",
+      "project": "Caesar Bay",
+      "priority_score": 0.8,
+      "reason": "Ultra-luxury features and sea view"
+    },
+    {
+      "unit_id": "U012",
+      "project": "Silver Sands",
+      "priority_score": 0.78,
+      "reason": "Luxury features and sea view"
+    }
+  ],
+  "budget_breakdown": {
+    "LinkedIn": 16,
+    "Instagram": 34,
+    "WhatsApp": 8,
+    "Facebook": 20,
+    "Google Ads": 12
+  },
+  "duration_weeks": 8,
+  "total_weeks": 8,
+  "total_units": 30
+}

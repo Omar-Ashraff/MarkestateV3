@@ -4,8 +4,11 @@ Orchestrator
 Coordinates all 8 agents in sequence.
 Accepts a status_callback(step_key, message) so the API can
 push progress updates to the polling endpoint.
+Each agent's output is also written to data/outputs/ as a separate JSON file.
 """
 
+import json
+import os
 from typing import Any, Callable
 
 from agents.analytics_agent import AnalyticsAgent
@@ -16,6 +19,16 @@ from agents.ingestion_agent import IngestionAgent
 from agents.persona_agent import PersonaAgent
 from agents.strategy_agent import StrategyAgent
 from agents.visualization_agent import VisualizationAgent
+
+_OUTPUTS_DIR = os.path.join(os.path.dirname(__file__), "data", "outputs")
+
+
+def _save_output(step: str, data: Any) -> None:
+    """Write a single agent's output to data/outputs/<step>.json."""
+    os.makedirs(_OUTPUTS_DIR, exist_ok=True)
+    path = os.path.join(_OUTPUTS_DIR, f"{step}.json")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2, ensure_ascii=False)
 
 STEPS = [
     "ingestion",
@@ -49,39 +62,46 @@ class Orchestrator:
         notify("ingestion", "Cleaning and validating dataset...")
         units = IngestionAgent().run(file_bytes, filename)
         notify("ingestion", f"Ingested {len(units)} units successfully.")
+        _save_output("01_units", units)
 
         # Step 2: Cluster
         notify("clustering", f"Clustering {len(units)} units...")
         clusters = ClusteringAgent().run(units)
         sil = clusters[0].get("silhouette_score", "—") if clusters else "—"
         notify("clustering", f"Found {len(clusters)} clusters (silhouette: {sil})")
+        _save_output("02_clusters", clusters)
 
         # Step 3: Personas
         notify("persona", "Generating buyer personas with LLM...")
         personas = PersonaAgent().run(clusters)
         names = ", ".join(p.get("name", "?") for p in personas)
         notify("persona", f"Personas: {names}")
+        _save_output("03_personas", personas)
 
         # Step 4: Channel / Market research
         notify("channel", "Retrieving market intelligence per persona...")
         market_report = ChannelAgent().run(personas)
         notify("channel", f"Channel strategy built for {len(personas)} personas.")
+        _save_output("04_market_report", market_report)
 
         # Step 5: Strategy + content
         notify("strategy", "Building strategy and generating ad content...")
         strategies = StrategyAgent().run(personas, market_report)
         notify("strategy", f"Strategy and copy ready for {len(strategies)} personas.")
+        _save_output("05_strategies", strategies)
 
         # Step 6: Campaign plan
         notify("campaign", f"Building {weeks}-week campaign plan...")
         campaign_plan = CampaignAgent().run(strategies, units, weeks)
         notify("campaign", f"{weeks}-week plan created — {len(units)} units scheduled.")
+        _save_output("06_campaign_plan", campaign_plan)
 
         # Step 7: Analytics
         notify("analytics", "Projecting ROI, revenue, and conversion rates...")
         analytics = AnalyticsAgent().run(campaign_plan, units)
         roi = analytics.get("roi", "—")
         notify("analytics", f"Projected ROI: {roi} | Conversion: {analytics.get('conversion_rate', '—')}")
+        _save_output("07_analytics", analytics)
 
         # Step 8: Visualisation data
         notify("visualization", "Preparing chart data for dashboard...")
@@ -95,6 +115,7 @@ class Orchestrator:
         }
         viz_data = VisualizationAgent().run(result)
         result["visualizations"] = viz_data
+        _save_output("08_visualizations", viz_data)
         notify("visualization", "Dashboard data ready.")
 
         return result

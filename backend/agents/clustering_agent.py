@@ -1,9 +1,9 @@
 """
 Clustering Agent
 ----------------
-Groups units into 4 clusters using K-Means on normalised numeric features.
-Returns cluster summaries with quality metrics (silhouette + Davies-Bouldin),
-plus each unit annotated with its cluster_id.
+Groups units into buyer segments using K-Means clustering.
+Automatically picks the best number of clusters (k) by testing
+k = 2..5 and choosing the one with the highest silhouette score.
 """
 
 import numpy as np
@@ -14,7 +14,7 @@ from sklearn.preprocessing import StandardScaler
 
 
 class ClusteringAgent:
-    N_CLUSTERS   = 4
+    # Numeric columns fed into the clustering model
     FEATURE_COLS = [
         "price_normalized",
         "area_normalized",
@@ -27,66 +27,88 @@ class ClusteringAgent:
     def run(self, units: list[dict]) -> list[dict]:
         df = pd.DataFrame(units)
 
-        # Ensure all feature columns are present; fill 0 if missing
+        # Make sure every feature column exists (fill 0 if missing)
         for col in self.FEATURE_COLS:
             if col not in df.columns:
                 df[col] = 0
 
+        # Scale features so no single column dominates by magnitude
         X = df[self.FEATURE_COLS].fillna(0).values
+        X_scaled = StandardScaler().fit_transform(X)
 
-        # Scale
-        scaler  = StandardScaler()
-        X_scaled = scaler.fit_transform(X)
-
-        # K-Means — clamp n_clusters to available rows
-        n_clusters = min(self.N_CLUSTERS, len(df))
-        kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
-        labels = kmeans.fit_predict(X_scaled)
+        # Choose the best k, then cluster
+        k = self._best_k(X_scaled)
+        labels = KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(X_scaled)
         df["cluster_id"] = labels.astype(int)
 
-        # Quality metrics (require > 1 cluster and > n_clusters samples)
+        # Compute quality metrics for the resulting clusters
         if len(set(labels)) > 1:
-            sil_score = round(float(silhouette_score(X_scaled, labels)), 3)
-            db_score  = round(float(davies_bouldin_score(X_scaled, labels)), 3)
+            sil = round(float(silhouette_score(X_scaled, labels)), 3)
+            db  = round(float(davies_bouldin_score(X_scaled, labels)), 3)
         else:
-            sil_score = 0.5
-            db_score  = 1.0
+            sil, db = 0.5, 1.0
 
         # Build one summary dict per cluster
         clusters = []
         for cid in sorted(df["cluster_id"].unique()):
-            cdf = df[df["cluster_id"] == cid]
-
-            def mode_col(col: str) -> str:
-                return cdf[col].mode().iloc[0] if col in cdf.columns and not cdf[col].empty else "Unknown"
-
-            cluster_units = self._to_clean_dicts(cdf)
-
+            group = df[df["cluster_id"] == cid]
             clusters.append({
-                "cluster_id":            int(cid),
-                "size":                  int(len(cdf)),
-                "avg_price":             round(float(cdf["price"].mean()),  0) if "price" in cdf.columns else 0,
-                "min_price":             round(float(cdf["price"].min()),   0) if "price" in cdf.columns else 0,
-                "max_price":             round(float(cdf["price"].max()),   0) if "price" in cdf.columns else 0,
-                "avg_area":              round(float(cdf["area"].mean()),   1) if "area"  in cdf.columns else 0,
-                "avg_discount":          round(float(cdf["discount"].mean()), 1) if "discount" in cdf.columns else 0,
-                "dominant_location":     mode_col("location"),
-                "dominant_view":         mode_col("view"),
-                "dominant_quality":      mode_col("quality"),
-                "silhouette_score":      sil_score,
-                "davies_bouldin_score":  db_score,
-                "units":                 cluster_units,
+                "cluster_id":           int(cid),
+                "size":                 int(len(group)),
+                "avg_price":            self._col_mean(group, "price"),
+                "min_price":            self._col_min(group, "price"),
+                "max_price":            self._col_max(group, "price"),
+                "avg_area":             self._col_mean(group, "area", decimals=1),
+                "avg_discount":         self._col_mean(group, "discount", decimals=1),
+                "dominant_location":    self._mode(group, "location"),
+                "dominant_view":        self._mode(group, "view"),
+                "dominant_quality":     self._mode(group, "quality"),
+                "silhouette_score":     sil,
+                "davies_bouldin_score": db,
+                "units":                self._to_clean_dicts(group),
             })
 
         return clusters
 
+    # ── helpers ───────────────────────────────────────────────────────────────
+
+    def _best_k(self, X_scaled: np.ndarray) -> int:
+        """Try k = 2..5; return the k with the highest silhouette score."""
+        best_k, best_score = 2, -1.0
+        for k in range(2, min(6, len(X_scaled))):
+            labels = KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(X_scaled)
+            if len(set(labels)) < 2:
+                continue
+            score = silhouette_score(X_scaled, labels)
+            if score > best_score:
+                best_score, best_k = score, k
+        return best_k
+
+    @staticmethod
+    def _mode(df: pd.DataFrame, col: str) -> str:
+        if col in df.columns and not df[col].empty:
+            return df[col].mode().iloc[0]
+        return "Unknown"
+
+    @staticmethod
+    def _col_mean(df: pd.DataFrame, col: str, decimals: int = 0) -> float:
+        return round(float(df[col].mean()), decimals) if col in df.columns else 0
+
+    @staticmethod
+    def _col_min(df: pd.DataFrame, col: str) -> float:
+        return round(float(df[col].min()), 0) if col in df.columns else 0
+
+    @staticmethod
+    def _col_max(df: pd.DataFrame, col: str) -> float:
+        return round(float(df[col].max()), 0) if col in df.columns else 0
+
     @staticmethod
     def _to_clean_dicts(df: pd.DataFrame) -> list[dict]:
-        records = df.to_dict(orient="records")
+        """Convert DataFrame rows to plain Python dicts (JSON-safe)."""
         clean = []
-        for rec in records:
+        for rec in df.to_dict(orient="records"):
             clean.append({
-                k: (None  if isinstance(v, float) and np.isnan(v) else
+                k: (None   if isinstance(v, float) and np.isnan(v) else
                     int(v)  if isinstance(v, np.integer)            else
                     float(v) if isinstance(v, np.floating)           else v)
                 for k, v in rec.items()

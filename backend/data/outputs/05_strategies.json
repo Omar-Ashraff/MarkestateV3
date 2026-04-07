@@ -1,0 +1,147 @@
+[
+  {
+    "persona_name": "Sea Breeze Elite",
+    "cluster_id": 0,
+    "messaging_angles": {
+      "emotional": "Escape to luxury",
+      "rational": "High ROI guaranteed",
+      "lifestyle": "Elevate your status"
+    },
+    "facebook_ad": "Experience the ultimate in luxury living with our sea-facing units in the North Coast. Enjoy breathtaking views, top-notch amenities, and a profitable investment opportunity. Contact us now to own your piece of paradise!",
+    "instagram_caption": "Own a piece of paradise 🌴🏖️💰 #LuxuryLiving #NorthCoast #SeaFacing #InvestmentOpportunity #LuxuryRealEstate",
+    "video_script": "[0-5s] Crystal-clear waters, [5-20s] luxurious sea-facing units with high-end amenities, [20-30s] invest now and own your piece of paradise!",
+    "channels": [
+      "LinkedIn",
+      "Instagram",
+      "WhatsApp"
+    ],
+    "budget_allocation": {
+      "LinkedIn": 40,
+      "Instagram": 30,
+      "WhatsApp": 20,
+      "WhatsApp/Email": 10
+    },
+    "content_pillars": [
+      "Luxury Living",
+      "Investment Opportunities",
+      "Lifestyle Aspirations"
+    ],
+    "cta": "Invest in Luxury Now"
+  },
+  {
+    "persona_name": "Cairo Elite",
+    "cluster_id": 1,
+    "messaging_angles": {
+      "emotional": "Luxury living in serene gardens",
+      "rational": "Secure investment with high ROI",
+      "lifestyle": "Exclusive living for elite status"
+    },
+    "facebook_ad": "Experience luxury living in Cairo's most exclusive properties. Enjoy serene garden views, premium finishes, and top-notch security. Invest in your dream home today and elevate your lifestyle. Contact us now to schedule a viewing!",
+    "instagram_caption": "Luxury living in Cairo 🌳💎🏠 Invest in your dream home #CairoRealEstate #LuxuryLiving #GardenView #EliteHomes #CairoProperties",
+    "video_script": "[0-5s] Imagine waking up to a serene garden view, [5-20s] in a luxurious Cairo property with premium finishes and top-notch security, [20-30s] Invest in your dream home today and elevate your lifestyle, contact us now!",
+    "channels": [
+      "Instagram",
+      "Facebook",
+      "Google Ads"
+    ],
+    "budget_allocation": {
+      "Instagram": 40,
+      "Facebook": 30,
+      "Google Ads": 20,
+      "WhatsApp/Email": 10
+    },
+    "content_pillars": [
+      "Luxury Lifestyle",
+      "Investment Opportunities",
+      "Exclusive Properties"
+    ],
+    "cta": "Invest in Luxury Today"
+  },
+  {
+    "persona_name": "Sea Breeze Elite",
+    "cluster_id": 2,
+    "messaging_angles": {
+      "emotional": "Luxury by the sea",
+      "rational": "High ROI investment",
+      "lifestyle": "Exclusive coastal living"
+    },
+    "facebook_ad": "Experience ultra-luxury living on the North Coast with breathtaking sea views and unmatched amenities. Invest in your dream summer home today and enjoy unparalleled comfort and prestige. Contact us now to learn more!",
+    "instagram_caption": "Luxury seaside living 🌊🏠💅 #NorthCoast #LuxuryRealEstate #SeaView #SummerHome #InvestmentOpportunity",
+    "video_script": "[0-5s] Imagine waking up to the sound of waves, [5-20s] in a luxurious seaside property with breathtaking views and unmatched amenities, [20-30s] Invest in your dream summer home today and contact us now!",
+    "channels": [
+      "LinkedIn",
+      "Instagram",
+      "WhatsApp"
+    ],
+    "budget_allocation": {
+      "LinkedIn": 40,
+      "Instagram": 30,
+      "WhatsApp": 20,
+      "WhatsApp/Email": 10
+    },
+    "content_pillars": [
+      "Luxury Living",
+      "Investment Opportunities",
+      "Coastal Lifestyle"
+    ],
+    "cta": "Invest in Luxury Today"
+  },
+  {
+    "persona_name": "Cairo Luxury Seeker",
+    "cluster_id": 3,
+    "messaging_angles": {
+      "emotional": "Luxury living in Cairo",
+      "rational": "Invest in prime locations",
+      "lifestyle": "Elevate your status"
+    },
+    "facebook_ad": "Experience luxury living in Cairo's most coveted locations. Spacious homes with premium finishes and prime city views. Discover your dream home today and elevate your lifestyle. Contact us to schedule a viewing!",
+    "instagram_caption": "Luxury living in Cairo 🏙️💎🌆. Elevate your status with our premium properties! #CairoLuxury #LuxuryLiving #PrimeLocations #EgyptRealEstate #LuxuryHomes",
+    "video_script": "[0-5s hook] Imagine waking up to breathtaking city views, [5-20s benefit] with spacious homes and premium finishes, [20-30s CTA] Contact us to schedule a viewing and make your luxury living dreams a reality!",
+    "channels": [
+      "Instagram",
+      "Facebook",
+      "Google Ads"
+    ],
+    "budget_allocation": {
+      "Instagram": 40,
+      "Facebook": 30,
+      "Google Ads": 20,
+      "WhatsApp/Email": 10
+    },
+    "content_pillars": [
+      "Luxury Lifestyle",
+      "Prime Locations",
+      "Premium Properties"
+    ],
+    "cta": "Schedule a Viewing Today"
+  },
+  {
+    "persona_name": "Cairo Aspirer",
+    "cluster_id": 4,
+    "messaging_angles": {
+      "emotional": "Dream Home in Cairo",
+      "rational": "Invest in Your Future",
+      "lifestyle": "City Life Awaits You"
+    },
+    "facebook_ad": "Experience the ultimate city lifestyle in the heart of Cairo. Own a luxurious home with breathtaking city views, starting from EGP 750,000. Book your dream home now and take the first step towards an unparalleled living experience. Contact us to learn more!",
+    "instagram_caption": "Own your dream home in Cairo 🏙️💕 Starting from EGP 750,000! 📈 #CairoRealEstate #DreamHome #CityLife #LuxuryLiving #InvestInCairo",
+    "video_script": "[0-5s] Imagine waking up to the Cairo skyline, [5-20s] with luxurious amenities and breathtaking views, [20-30s] Own your dream home now, starting from EGP 750,000, contact us to learn more!",
+    "channels": [
+      "Facebook",
+      "Instagram",
+      "Google Ads"
+    ],
+    "budget_allocation": {
+      "Facebook": 40,
+      "Instagram": 30,
+      "Google Ads": 20,
+      "WhatsApp/Email": 10
+    },
+    "content_pillars": [
+      "Luxury Living",
+      "City Lifestyle",
+      "Investment Opportunities"
+    ],
+    "cta": "Book Your Dream Home"
+  }
+]

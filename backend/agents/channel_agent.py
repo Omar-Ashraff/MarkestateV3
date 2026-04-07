@@ -1,9 +1,9 @@
 """
 Channel Agent  (Market Research — RAG)
 --------------------------------------
-For each buyer persona, retrieves relevant market intelligence from the
-in-memory knowledge base (TF-IDF RAG), then uses an LLM to synthesise a
-comprehensive market report with channel recommendations per persona.
+Retrieves relevant market knowledge for each persona (TF-IDF RAG),
+then asks the LLM to write a full market report with channel
+recommendations for each buyer segment.
 """
 
 from rag.knowledge_base import get_knowledge_base
@@ -15,30 +15,28 @@ class ChannelAgent:
     def run(self, personas: list[dict]) -> dict:
         kb = get_knowledge_base()
 
-        # ── 1. Per-persona RAG context ────────────────────────────────────────
-        persona_contexts: dict[str, str] = {}
+        # Step 1 – pull RAG context for every persona
+        persona_contexts = {}
         for p in personas:
             name = p.get("name", "Unknown")
             persona_contexts[name] = kb.context_for_persona(
                 name, p.get("dominant_location", "")
             )
 
-            print(f"RAG context for {name} (location: {p.get('dominant_location', 'Unknown')}):")
+        # Step 2 – pull global market context
+        global_docs = kb.retrieve("Egypt real estate market trends competitors channels", top_k=5)
+        global_ctx  = "\n\n".join(f"[{d['title']}]\n{d['content']}" for d in global_docs)
 
-        # ── 2. Global context for overall market trends ───────────────────────
-        global_docs   = kb.retrieve("Egypt real estate market trends competitors channels", top_k=5)
-        global_ctx    = "\n\n".join(f"[{d['title']}]\n{d['content']}" for d in global_docs)
-
-        # ── 3. Build prompt ───────────────────────────────────────────────────
+        # Step 3 – build the LLM prompt
         personas_summary = "\n".join(
             f"- {p.get('name','?')}: age {p.get('age_range','?')}, "
             f"{p.get('income_level','?')}, "
             f"motivations: {', '.join(p.get('motivations', []))}"
             for p in personas
         )
-        persona_names = [p.get("name", "") for p in personas]
 
-        # Build a JSON template string for channel_recommendations
+        # Build the channel_recommendations template so LLM knows what keys to use
+        persona_names = [p.get("name", "") for p in personas]
         ch_template = ", ".join(
             f'"{n}": {{"primary": "...", "secondary": "...", "tertiary": "...", '
             f'"rationale": "...", "content_type": "...", "estimated_cpl": "EGP ..."}} '
@@ -47,7 +45,7 @@ class ChannelAgent:
 
         prompt = f"""You are a senior real estate marketing strategist for the Egyptian market.
 
-Based on the buyer personas and market intelligence below, generate a comprehensive market research report.
+Using the buyer personas and market intelligence below, write a market research report.
 
 BUYER PERSONAS:
 {personas_summary}
@@ -55,25 +53,22 @@ BUYER PERSONAS:
 MARKET INTELLIGENCE:
 {global_ctx}
 
-Return ONLY a JSON object with EXACTLY this structure:
+Return ONLY a JSON object with this exact structure:
 {{
   "demand_trends": {{
-    "Cairo": "Brief Cairo demand insight (1-2 sentences)",
+    "Cairo":       "Brief Cairo demand insight (1-2 sentences)",
     "North Coast": "Brief North Coast demand insight (1-2 sentences)",
-    "overall": "Overall market direction (1 sentence)"
+    "overall":     "Overall market direction (1 sentence)"
   }},
   "competitor_insights": [
-    "Insight 1 about competitors",
-    "Insight 2 about differentiation",
-    "Insight 3 about market gaps"
+    "Insight 1", "Insight 2", "Insight 3"
   ],
   "channel_recommendations": {{
     {ch_template}
   }},
-  "market_opportunity": "2 sentences on the biggest market opportunity right now",
-  "seasonal_insights": "Key seasonal campaign timing advice (1-2 sentences)"
+  "market_opportunity": "2 sentences on the biggest opportunity right now",
+  "seasonal_insights": "Key seasonal timing advice (1-2 sentences)"
 }}
-
 No extra text — valid JSON only."""
 
         try:
@@ -82,47 +77,41 @@ No extra text — valid JSON only."""
         except Exception:
             report = self._fallback_report(personas)
 
-        # ── 4. Attach truncated RAG snippets for transparency ─────────────────
+        # Always attach RAG snippets so the frontend can show sources
         report["rag_context"] = {
             name: ctx[:400] for name, ctx in persona_contexts.items()
         }
         return report
 
-    # ─────────────────────────────────────────────────────────────────────────
-    # Fallback
-    # ─────────────────────────────────────────────────────────────────────────
+    # ── Fallback ─────────────────────────────────────────────────────────────
 
     @staticmethod
     def _fallback_report(personas: list[dict]) -> dict:
+        """Used only when the LLM call fails."""
         ch_recs = {}
-        defaults = {
-            "primary": "Instagram", "secondary": "Facebook",
-            "tertiary": "Google Ads", "content_type": "Video tours + Carousel",
-            "estimated_cpl": "EGP 250-450",
-        }
         for p in personas:
-            name   = p.get("name", "Unknown")
-            chans  = p.get("preferred_channels", ["Instagram", "Facebook", "Google Ads"])
+            name  = p.get("name", "Unknown")
+            chans = p.get("preferred_channels", ["Instagram", "Facebook", "Google Ads"])
             ch_recs[name] = {
-                "primary":       chans[0] if chans else defaults["primary"],
-                "secondary":     chans[1] if len(chans) > 1 else defaults["secondary"],
-                "tertiary":      chans[2] if len(chans) > 2 else defaults["tertiary"],
-                "rationale":     f"Aligned with {name} browsing behaviour and income profile.",
-                "content_type":  defaults["content_type"],
-                "estimated_cpl": defaults["estimated_cpl"],
+                "primary":       chans[0] if len(chans) > 0 else "Instagram",
+                "secondary":     chans[1] if len(chans) > 1 else "Facebook",
+                "tertiary":      chans[2] if len(chans) > 2 else "Google Ads",
+                "rationale":     f"Channels aligned with {name} browsing behaviour.",
+                "content_type":  "Video + Carousel",
+                "estimated_cpl": "EGP 250-450",
             }
         return {
             "demand_trends": {
-                "Cairo":       "Strong mid-market demand driven by young professionals and upgrading families.",
-                "North Coast": "Premium seasonal demand peaking Q2-Q3; investors seek sea-view assets.",
+                "Cairo":       "Steady demand from young professionals and upgrading families.",
+                "North Coast": "Seasonal premium demand peaking in Q2–Q3.",
                 "overall":     "Growing market with strong digital-first buyer behaviour.",
             },
             "competitor_insights": [
-                "Palm Hills and SODIC are investing heavily in Instagram and influencer campaigns.",
-                "Flexible payment plans (under 10% down) are the key differentiator driving inquiries.",
-                "Developers with fast WhatsApp response times are capturing the highest lead conversion.",
+                "Top developers invest heavily in Instagram and influencer campaigns.",
+                "Flexible payment plans (under 10% down) are the main conversion driver.",
+                "Fast WhatsApp response times significantly improve lead conversion.",
             ],
             "channel_recommendations": ch_recs,
-            "market_opportunity":  "High demand for digitally discoverable properties with flexible payment plans. First-time buyers and investors are underserved by current generic campaigns.",
-            "seasonal_insights":   "Launch North Coast campaigns March-April. Cairo campaigns run year-round with peaks in September and January.",
+            "market_opportunity":  "High demand for digitally discoverable properties with flexible payment plans.",
+            "seasonal_insights":   "Launch North Coast campaigns March–April; Cairo runs year-round.",
         }
