@@ -36,7 +36,7 @@ and different motivations. No overlapping descriptions or headlines."""
 
         prompt = f"""You are a senior real estate marketing strategist for the Egyptian market.
 
-Analyse this unit cluster and create a detailed buyer persona.
+Analyse this unit cluster and create a detailed buyer persona in Egyptian style.
 
 CLUSTER DATA:
   Units         : {cluster["size"]}
@@ -51,16 +51,14 @@ CLUSTER DATA:
 
 Return ONLY a JSON object:
 {{
-  "cluster_id"         : {cluster["cluster_id"]},
-  "name"               : "Creative persona name reflecting their lifestyle",
+  "name"               : "Creative persona name in Egyptian style reflecting their lifestyle for Egyptian market in Egyptian style",
   "age_range"          : "Age range matching the price/quality segment",
   "income_level"       : "Income bracket with monthly range in EGP",
-  "description"        : "2 sentences about who they are and what property they want",
-  "motivations"        : ["motivation 1", "motivation 2", "motivation 3"],
-  "preferred_channels" : ["channel 1", "channel 2", "channel 3"],
+  "description"        : "2 sentences in Egyptian style about who they are and what property they want",
+  "motivations"        : ["motivation 1 in Egyptian style", "motivation 2 in Egyptian style", "motivation 3 in Egyptian style"],
+  "preferred_channels" : ["channel 1 popular in Egypt", "channel 2 popular in Egypt", "channel 3 popular in Egypt"],
   "budget_range"       : "Price range in EGP matching the cluster",
-  "key_message"        : "A unique ad headline for this persona only",
-  "unit_count"         : {cluster["size"]}
+  "key_message"        : "A unique ad headline for this persona only in Egyptian style",
 }}
 No extra text."""
 

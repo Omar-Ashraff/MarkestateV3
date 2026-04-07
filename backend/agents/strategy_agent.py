@@ -92,30 +92,28 @@ RECOMMENDED CHANNELS WITH BENCHMARKS:
 {chr(10).join(bench_lines)}
 {differentiation_note}
 
-Based on the channel benchmarks above, determine the budget allocation percentages.
+Based on the channel benchmarks above, determine the budget allocation percentages based on Egypt in EGP.
 Allocate MORE budget to channels with lower CPL and higher audience fit for this persona.
 The percentages must sum to 100.
 
-For EACH recommended channel, write a creative (ad copy or caption) that matches
+For EACH recommended channel, write a creative (ad copy or caption) in Egyptian style that matches
 that channel's caption style and format. Each creative must be unique and tailored.
 
 Return ONLY a JSON object:
 {{
-  "persona_name"      : "{name}",
-  "cluster_id"        : {persona.get("cluster_id", 0)},
   "messaging_angles"  : {{
-    "emotional" : "Emotional appeal — max 12 words",
-    "rational"  : "ROI / value message — max 12 words",
-    "lifestyle" : "Aspiration / lifestyle line — max 12 words"
+    "emotional" : "Emotional appeal in Egyptian style — max 12 words",
+    "rational"  : "ROI / value message in Egyptian style — max 12 words",
+    "lifestyle" : "Aspiration / lifestyle line in Egyptian style — max 12 words"
   }},
   "channel_creatives" : {{
     {creatives_template}
   }},
-  "video_script"       : "30-second script: [0-5s hook] [5-20s benefit] [20-30s CTA]",
+  "video_script"       : "30-second script in Egyptian style: [0-5s hook] [5-20s benefit] [20-30s CTA]",
   "channels"           : {json.dumps(channels)},
   "budget_allocation"  : {{{budget_template}}},
-  "content_pillars"    : ["pillar 1", "pillar 2", "pillar 3"],
-  "cta"                : "Primary call-to-action text (5-7 words)"
+  "content_pillars"    : ["pillar 1 in Egyptian style", "pillar 2 in Egyptian style", "pillar 3 in Egyptian style"],
+  "cta"                : "Primary call-to-action text in Egyptian style"
 }}
 No extra text — valid JSON only."""
 

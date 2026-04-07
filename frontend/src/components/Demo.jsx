@@ -247,7 +247,6 @@ export default function Demo() {
             )}
           </div>
 
-          {jobId && <div className={styles.jobId}>Job <code>{jobId.slice(0, 8)}…</code></div>}
           {error && <div className={styles.errorBox}><strong>Error:</strong> {error}</div>}
         </div>
 

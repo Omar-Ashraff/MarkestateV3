@@ -3,7 +3,6 @@ Analytics Agent
 ---------------
 Asks the LLM to project campaign KPIs: conversion rate, ROI,
 revenue forecast, scenario comparison, and a narrative insight.
-Prompt-only — no hardcoded math or fallback logic.
 """
 
 from utils.llm_client import parse_json_from_llm, run_llm
@@ -13,12 +12,12 @@ class AnalyticsAgent:
 
     def run(self, campaign_plan: dict, units: list[dict]) -> dict:
         # Basic portfolio facts to feed the prompt
-        n_units     = len(units)
+        n_units = len(units)
         total_value = sum(u.get("price", 0) for u in units)
-        avg_price   = total_value / n_units if n_units else 0
-        weeks       = campaign_plan.get("total_weeks", 8)
-        locations   = list({u.get("location", "Cairo") for u in units})
-        qualities   = list({u.get("quality", "Standard") for u in units})
+        avg_price = total_value / n_units if n_units else 0
+        weeks = campaign_plan.get("total_weeks", 8)
+        locations = list({u.get("location", "Cairo") for u in units})
+        qualities = list({u.get("quality", "Standard") for u in units})
 
         budget_breakdown = campaign_plan.get("budget_breakdown", {})
         n_priority_units = len(campaign_plan.get("priority_units", []))
@@ -42,6 +41,10 @@ Project realistic campaign KPIs for two scenarios:
 Compute all numbers based on the portfolio above. Include a weekly cumulative
 revenue forecast for both scenarios (slight S-curve for optimised).
 
+Use realistic numbers based on the portfolio data above.
+The weekly arrays must have exactly {weeks} entries each.
+All monetary values must be plain numbers (no strings) in the baseline/optimised/weekly objects.
+
 Return ONLY a JSON object with this exact structure:
 {{
   "units_analyzed"        : {n_units},
@@ -52,7 +55,7 @@ Return ONLY a JSON object with this exact structure:
   "total_leads_projected" : <integer>,
   "total_sales_projected" : <integer>,
   "campaign_weeks"        : {weeks},
-  "narrative"             : "2 concise sentences explaining the projected results for a non-technical real estate developer",
+  "narrative"             : "2 concise sentences in Egyptian style explaining the projected results for a non-technical real estate developer",
 
   "baseline": {{
     "label"           : "Baseline (Manual Marketing)",
@@ -86,16 +89,12 @@ Return ONLY a JSON object with this exact structure:
     "lead_volume"     : "N targeted leads"
   }}
 }}
-
-Use realistic numbers based on the portfolio data above.
-The weekly arrays must have exactly {weeks} entries each.
-All monetary values must be plain numbers (no strings) in the baseline/optimised/weekly objects.
 No extra text — valid JSON only."""
 
-        raw    = run_llm(prompt, max_tokens=2500)
+        raw = run_llm(prompt, max_tokens=2500)
         result = parse_json_from_llm(raw)
 
         # Ensure essential keys
-        result.setdefault("units_analyzed",   n_units)
-        result.setdefault("campaign_weeks",   weeks)
+        result.setdefault("units_analyzed", n_units)
+        result.setdefault("campaign_weeks", weeks)
         return result

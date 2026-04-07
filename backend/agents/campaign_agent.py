@@ -2,7 +2,6 @@
 Campaign Agent
 --------------
 Builds a week-by-week marketing campaign plan using a single LLM prompt.
-Prompt-only — no fallback logic, no separate unit-ranking step.
 """
 
 from utils.llm_client import parse_json_from_llm, run_llm
@@ -54,19 +53,19 @@ Build a {weeks}-week plan. Score each unit's marketing priority from 0.00 to 1.0
 Return ONLY a JSON object:
 {{
   "phase_structure": {{
-    "phase_1": "Weeks 1-2: theme and goal",
-    "phase_2": "Weeks 3-{half}: theme and goal",
-    "phase_3": "Weeks {half+1}-{weeks}: theme and goal"
+    "phase_1": "Weeks 1-2: theme and goal in Egyptian style",
+    "phase_2": "Weeks 3-{half}: theme and goal in Egyptian style",
+    "phase_3": "Weeks {half+1}-{weeks}: theme and goal in Egyptian style"
   }},
   "weekly_schedule": [
     {{
       "week"              : <week number>,
-      "theme"             : "Week theme (3-5 words)",
+      "theme"             : "Week theme in Egyptian style (3-5 words)",
       "persona_focus"     : "Persona name from the list above",
       "unit_ids"          : ["actual unit IDs from the data above"],
       "channels"          : ["channels from persona's strategy"],
-      "action"            : "Specific campaign action (1 sentence)",
-      "content_type"      : "Content format",
+      "action"            : "Specific campaign action in Egyptian style (1 sentence)",
+      "content_type"      : "Content format in Egyptian style",
       "budget_percentage" : <integer>
     }}
   ],
@@ -75,7 +74,7 @@ Return ONLY a JSON object:
       "unit_id"        : "actual unit ID",
       "project"        : "actual project name",
       "priority_score" : <float 0.00-1.00>,
-      "reason"         : "Why this unit is prioritised"
+      "reason"         : "Why this unit is prioritised, in Egyptian style"
     }}
   ],
   "budget_breakdown": <averaged allocation across all persona strategies as channel:percentage object>
@@ -87,11 +86,11 @@ budget_percentage values must sum to ~100.
 Budget_breakdown should reflect the averaged allocation from the persona strategies above.
 No extra text — valid JSON only."""
 
-        raw  = run_llm(prompt, max_tokens=2500)
+        raw = run_llm(prompt, max_tokens=2500)
         plan = parse_json_from_llm(raw)
 
         # Ensure top-level keys exist
-        plan.setdefault("duration_weeks",   weeks)
-        plan.setdefault("total_weeks",      weeks)
-        plan.setdefault("total_units",      len(units))
+        plan.setdefault("duration_weeks", weeks)
+        plan.setdefault("total_weeks", weeks)
+        plan.setdefault("total_units", len(units))
         return plan

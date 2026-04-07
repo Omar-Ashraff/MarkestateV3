@@ -3,7 +3,6 @@ Channel Agent  (Market Research — RAG)
 --------------------------------------
 Retrieves relevant market knowledge for each persona (TF-IDF RAG),
 then asks the LLM to write a market report with channel recommendations.
-Prompt-only — no fallback logic.
 """
 
 from rag.knowledge_base import get_knowledge_base
@@ -47,7 +46,7 @@ class ChannelAgent:
 
         prompt = f"""You are a senior real estate marketing strategist for the Egyptian market.
 
-Using the buyer personas and market intelligence below, write a market research report.
+Using the buyer personas and market intelligence below, write a market research report in Egyptian style.
 
 BUYER PERSONAS:
 {personas_summary}
@@ -63,20 +62,20 @@ persona's age, income, and behaviour.
 Return ONLY a JSON object:
 {{
   "demand_trends": {{
-    "Cairo":       "Cairo-specific demand insight (1-2 sentences)",
-    "North Coast": "North Coast demand insight (1-2 sentences)",
-    "overall":     "Overall market direction (1 sentence)"
+    "Cairo":       "Cairo-specific demand insight in Egyptian style (1-2 sentences)",
+    "North Coast": "North Coast demand insight in Egyptian style (1-2 sentences)",
+    "overall":     "Overall market direction in Egyptian style (1 sentence)"
   }},
   "competitor_insights": [
-    "Insight about competitor strategy 1",
-    "Insight about competitor strategy 2",
-    "Insight about competitor strategy 3"
+    "Insight about competitor strategy 1 in Egyptian style",
+    "Insight about competitor strategy 2 in Egyptian style",
+    "Insight about competitor strategy 3 in Egyptian style"
   ],
   "channel_recommendations": {{
     {ch_template}
   }},
-  "market_opportunity": "2 sentences on the biggest opportunity right now",
-  "seasonal_insights": "Key seasonal timing advice (1-2 sentences)"
+  "market_opportunity": "2 sentences in Egyptian style on the biggest opportunity right now",
+  "seasonal_insights": "Key seasonal timing advice in Egyptian style (1-2 sentences)"
 }}
 No extra text — valid JSON only."""
 
@@ -85,6 +84,6 @@ No extra text — valid JSON only."""
 
         # Attach RAG snippets so the frontend can show sources
         report["rag_context"] = {
-            name: ctx[:400] for name, ctx in persona_contexts.items()
+            name: ctx for name, ctx in persona_contexts.items()
         }
         return report
