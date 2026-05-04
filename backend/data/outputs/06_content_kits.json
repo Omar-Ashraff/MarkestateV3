@@ -1,0 +1,481 @@
+[
+  {
+    "ad_variations": {
+      "Instagram": {
+        "headlines": [
+          "Dream Home",
+          "Cairo Homes",
+          "Unlock Now"
+        ],
+        "bodies": [
+          "Get your dream home in Cairo now! 🏠💕 el delivery in 2026, tamen with flexible payment plans. Unlock Your Dream Home Now!",
+          "Cairo's best neighborhoods, standard quality, and landscape views. Invest in Cairo's future!",
+          "Vibrant Cairo lifestyle, own a home in a prestigious location. Provide a safe and stable environment for your family."
+        ],
+        "cta_button": "Unlock Now"
+      },
+      "Facebook": {
+        "headlines": [
+          "Dream Home",
+          "Cairo Homes",
+          "Unlock Now"
+        ],
+        "bodies": [
+          "Are you looking for a comfortable and secure home in the heart of Cairo? We have the perfect solution for you! Our properties offer standard quality, beautiful landscape views, and a sense of community and belonging. Invest in Cairo's future and provide a safe and stable environment for your family. Unlock Your Dream Home Now!",
+          "Cairo's best neighborhoods, standard quality, and landscape views. Invest in Cairo's future and own a home in a prestigious location.",
+          "Vibrant Cairo lifestyle, own a home in a prestigious location. Provide a safe and stable environment for your family and invest in a valuable asset that will appreciate over time."
+        ],
+        "cta_button": "Learn More"
+      },
+      "Google Ads": {
+        "headlines": [
+          "Dream Home",
+          "Cairo Homes",
+          "Unlock Now"
+        ],
+        "bodies": [
+          "Dream home in Cairo. Standard quality, landscape views. Invest in Cairo's future.",
+          "Cairo homes for sale. Prestigious location, safe and stable environment.",
+          "Unlock your dream home in Cairo. Flexible payment plans, el delivery in 2026."
+        ],
+        "cta_button": "Get Quote"
+      }
+    },
+    "video_scripts": {
+      "hero_30s": {
+        "hook": "Imagine waking up to a beautiful landscape view in the heart of Cairo",
+        "value": "Our properties offer standard quality, a sense of community and belonging, and a vibrant Cairo lifestyle",
+        "cta": "Unlock Your Dream Home Now and invest in a valuable asset that will appreciate over time",
+        "shot_list": [
+          {
+            "time": "0-5s",
+            "visual": "Aerial view of Cairo",
+            "voiceover": "Imagine waking up to a beautiful landscape view in the heart of Cairo",
+            "on_screen": "Dream Home in Cairo"
+          },
+          {
+            "time": "5-15s",
+            "visual": "Properties with landscape views",
+            "voiceover": "Our properties offer standard quality, a sense of community and belonging, and a vibrant Cairo lifestyle",
+            "on_screen": "Standard Quality, Landscape Views"
+          },
+          {
+            "time": "15-25s",
+            "visual": "Families enjoying their homes",
+            "voiceover": "Provide a safe and stable environment for your family and invest in a valuable asset that will appreciate over time",
+            "on_screen": "Safe and Stable Environment"
+          },
+          {
+            "time": "25-30s",
+            "visual": "Call to action",
+            "voiceover": "Unlock Your Dream Home Now and invest in a valuable asset that will appreciate over time",
+            "on_screen": "Unlock Your Dream Home Now"
+          }
+        ]
+      },
+      "short_15s": {
+        "hook": "Dream home in Cairo?",
+        "punchline": "We have the perfect solution for you! Standard quality, landscape views, and a vibrant Cairo lifestyle.",
+        "cta": "Unlock Your Dream Home Now!",
+        "trending_audio_suggestion": "Upbeat background music"
+      }
+    },
+    "targeting": {
+      "meta_ads": {
+        "age_min": 25,
+        "age_max": 45,
+        "locations": [
+          "Cairo",
+          "Giza",
+          "Alexandria"
+        ],
+        "interests": [
+          "Real Estate",
+          "Home Decor",
+          "Family",
+          "Lifestyle",
+          "Investment",
+          "Cairo"
+        ],
+        "behaviours": [
+          "Homeowners",
+          "Families",
+          "Young Professionals"
+        ],
+        "lookalike_seeds": [
+          "Past 90-day inquirers",
+          "Compound newsletter subscribers",
+          "Facebook engagers"
+        ]
+      },
+      "google_ads": {
+        "search_keywords": [
+          "Cairo properties",
+          "Egypt real estate",
+          "Dream home in Cairo",
+          "Cairo homes for sale",
+          "Invest in Cairo",
+          "Cairo property prices",
+          "Cairo real estate market",
+          "Buy a home in Cairo",
+          "Cairo property for sale",
+          "Cairo real estate investment"
+        ],
+        "negative_keywords": [
+          "Rent",
+          "Apartment",
+          "Studio",
+          "Shared",
+          "Furnished"
+        ],
+        "audience_signals": [
+          "In-market for real estate",
+          "Affinity for family and lifestyle",
+          "Affinity for investment and finance"
+        ]
+      },
+      "linkedin_ads_optional": {
+        "job_titles": [],
+        "industries": [],
+        "seniorities": []
+      }
+    },
+    "hashtags": {
+      "broad": [
+        "#Cairo",
+        "#Egypt",
+        "#RealEstate",
+        "#Home",
+        "#Investment",
+        "#Lifestyle",
+        "#Family",
+        "#DreamHome"
+      ],
+      "niche": [
+        "#CairoProperties",
+        "#EgyptRealEstate",
+        "#CairoHomes",
+        "#CairoInvestment",
+        "#CairoLifestyle"
+      ],
+      "branded": [
+        "#NileDreamer",
+        "#CairoDreamHomes",
+        "#EgyptianRealEstate"
+      ],
+      "local": [
+        "#CairoEgypt",
+        "#GizaEgypt",
+        "#AlexandriaEgypt",
+        "#NorthCoastEgypt",
+        "#CairoRealEstate"
+      ]
+    },
+    "email_drip": [
+      {
+        "step": 1,
+        "send_after_days": 0,
+        "subject": "Unlock Your Dream",
+        "preheader": "Get your dream home in Cairo now",
+        "body": "Are you looking for a comfortable and secure home in the heart of Cairo? We have the perfect solution for you! Our properties offer standard quality, beautiful landscape views, and a sense of community and belonging. Unlock Your Dream Home Now!"
+      },
+      {
+        "step": 2,
+        "send_after_days": 3,
+        "subject": "Why Invest in Cairo",
+        "preheader": "Cairo's best neighborhoods and investment opportunities",
+        "body": "Cairo's best neighborhoods, standard quality, and landscape views. Invest in Cairo's future and own a home in a prestigious location. Provide a safe and stable environment for your family and invest in a valuable asset that will appreciate over time. Unlock Your Dream Home Now!"
+      },
+      {
+        "step": 3,
+        "send_after_days": 7,
+        "subject": "Vibrant Cairo Lifestyle",
+        "preheader": "Own a home in a prestigious location",
+        "body": "Vibrant Cairo lifestyle, own a home in a prestigious location. Provide a safe and stable environment for your family and invest in a valuable asset that will appreciate over time. Unlock Your Dream Home Now and experience the best of Cairo!"
+      },
+      {
+        "step": 4,
+        "send_after_days": 14,
+        "subject": "Last Chance to Unlock",
+        "preheader": "Don't miss out on this opportunity",
+        "body": "Last chance to unlock your dream home in Cairo! Don't miss out on this opportunity to invest in a valuable asset that will appreciate over time. Provide a safe and stable environment for your family and own a home in a prestigious location. Unlock Your Dream Home Now!"
+      }
+    ],
+    "whatsapp_templates": [
+      {
+        "label": "first-touch",
+        "message": "Marhaba! Are you looking for a dream home in Cairo? We have the perfect solution for you! Our properties offer standard quality, beautiful landscape views, and a sense of community and belonging. What is your budget for the property?"
+      },
+      {
+        "label": "follow-up-48h",
+        "message": "Hi again! We wanted to follow up on your interest in our properties. Have you considered the benefits of investing in a home in Cairo? We'd be happy to discuss further and answer any questions you may have."
+      },
+      {
+        "label": "closing-push",
+        "message": "Last chance to unlock your dream home in Cairo! Don't miss out on this opportunity to invest in a valuable asset that will appreciate over time. Provide a safe and stable environment for your family and own a home in a prestigious location. What do you say?"
+      }
+    ],
+    "compliance_flags": [
+      "Delivery date promise: el delivery in 2026",
+      "Investment returns: valuable asset that will appreciate over time"
+    ],
+    "publishing_calendar_hint": "Reels Sun/Tue/Thu 7-9pm; LinkedIn weekday mornings",
+    "primary_kpi": "Conversions (Unlock Your Dream Home Now button clicks)",
+    "persona_name": "Nile Dreamer",
+    "cluster_id": 0,
+    "channels": [
+      "Instagram",
+      "Facebook",
+      "Google Ads"
+    ],
+    "primary_cta": "Unlock Your Dream Home Now!"
+  },
+  {
+    "ad_variations": {
+      "LinkedIn": {
+        "headlines": [
+          "Sahel in Cairo",
+          "Peaceful Living",
+          "Luxury Homes"
+        ],
+        "bodies": [
+          "Find your serene escape in the heart of Cairo, with luxury homes that bring the Sahel to you. Book a tour now and experience the tranquility.",
+          "Invest in peace with our luxury properties, designed to provide a comfortable and secure home for your family.",
+          "Experience the best of Cairo with our luxury living options, featuring stunning garden views and top-notch amenities."
+        ],
+        "cta_button": "Book Tour"
+      },
+      "WhatsApp": {
+        "headlines": [
+          "Cairo Serenity",
+          "Luxury Homes",
+          "Peaceful Escape"
+        ],
+        "bodies": [
+          "Looking for a peaceful escape in Cairo? We have luxury homes with stunning garden views, starting from EGP 1,500,000. Book a tour now!",
+          "Invest in a luxurious home in Cairo, with flexible payment plans and early delivery dates. Contact us to learn more.",
+          "Find your dream home in Cairo, with our luxury properties featuring top-notch amenities and serene surroundings. Reply to schedule a tour."
+        ],
+        "cta_button": "Book Now"
+      },
+      "YouTube": {
+        "headlines": [
+          "Cairo Luxury",
+          "Sahel in City",
+          "Peaceful Homes"
+        ],
+        "bodies": [
+          "Discover the ultimate luxury living experience in Cairo, with our stunning properties featuring garden views and top-notch amenities. Watch now and book a tour!",
+          "Explore the best of Cairo with our luxury homes, designed to provide a comfortable and secure living experience. Learn more and schedule a tour.",
+          "Get ready to experience the tranquility of the Sahel in the heart of Cairo, with our luxury properties featuring stunning views and amenities. Watch and book now!"
+        ],
+        "cta_button": "Watch Now"
+      }
+    },
+    "video_scripts": {
+      "hero_30s": {
+        "hook": "Imagine waking up to the serenity of the Sahel, in the heart of Cairo",
+        "value": "Our luxury homes bring the peace and tranquility of the Sahel to you, with stunning garden views and top-notch amenities",
+        "cta": "Book a tour now and experience the ultimate luxury living experience",
+        "shot_list": [
+          {
+            "time": "0-5s",
+            "visual": "Aerial shot of Cairo",
+            "voiceover": "Imagine waking up to the serenity of the Sahel, in the heart of Cairo",
+            "on_screen": "Title: Sahel in Cairo"
+          },
+          {
+            "time": "5-15s",
+            "visual": "Luxury home interior",
+            "voiceover": "Our luxury homes bring the peace and tranquility of the Sahel to you",
+            "on_screen": "Text: Luxury Homes"
+          },
+          {
+            "time": "15-25s",
+            "visual": "Garden view",
+            "voiceover": "With stunning garden views and top-notch amenities",
+            "on_screen": "Text: Garden Views"
+          },
+          {
+            "time": "25-30s",
+            "visual": "Call-to-action",
+            "voiceover": "Book a tour now and experience the ultimate luxury living experience",
+            "on_screen": "CTA: Book Tour"
+          }
+        ]
+      },
+      "short_15s": {
+        "hook": "Sahel in Cairo?",
+        "punchline": "Experience the ultimate luxury living experience, with stunning garden views and top-notch amenities",
+        "cta": "Book a tour now!",
+        "trending_audio_suggestion": "Upbeat background music"
+      }
+    },
+    "targeting": {
+      "meta_ads": {
+        "age_min": 40,
+        "age_max": 60,
+        "locations": [
+          "Cairo",
+          "Giza",
+          "Alexandria"
+        ],
+        "interests": [
+          "Luxury Real Estate",
+          "Cairo Properties",
+          "Sahel Getaways",
+          "Family Homes",
+          "Investment Opportunities",
+          "High-End Living"
+        ],
+        "behaviours": [
+          "Frequent Travellers",
+          "Engaged Shoppers",
+          "Home Owners"
+        ],
+        "lookalike_seeds": [
+          "Past 90-day Inquirers",
+          "Compound Newsletter Subscribers",
+          "Facebook Page Engagers"
+        ]
+      },
+      "google_ads": {
+        "search_keywords": [
+          "Cairo Luxury Homes",
+          "Sahel Properties",
+          "Egypt Real Estate",
+          "Luxury Living Cairo",
+          "Cairo Investment Opportunities",
+          "High-End Properties Cairo",
+          "Garden View Homes Cairo",
+          "Peaceful Living Cairo",
+          "Luxury Homes for Sale Cairo",
+          "Cairo Luxury Apartments"
+        ],
+        "negative_keywords": [
+          "Cheap Apartments",
+          "Small Homes",
+          "Studio Flats",
+          "Shared Accommodation",
+          "Budget Properties",
+          "Student Housing"
+        ],
+        "audience_signals": [
+          "In-Market for Luxury Real Estate",
+          "Affinity for High-End Living",
+          "Home Owners"
+        ]
+      },
+      "linkedin_ads_optional": {
+        "job_titles": [
+          "CEO",
+          "Managing Director",
+          "Investment Manager",
+          "Real Estate Developer",
+          "Luxury Brand Manager",
+          "High-Net-Worth Individual"
+        ],
+        "industries": [
+          "Real Estate",
+          "Luxury Goods",
+          "Investment Banking"
+        ],
+        "seniorities": [
+          "Executive",
+          "Senior Manager",
+          "Director"
+        ]
+      }
+    },
+    "hashtags": {
+      "broad": [
+        "#LuxuryLiving",
+        "#CairoProperties",
+        "#SahelGetaways",
+        "#EgyptRealEstate",
+        "#HighEndHomes",
+        "#InvestmentOpportunities",
+        "#FamilyHomes",
+        "#GardenViewHomes"
+      ],
+      "niche": [
+        "#CairoLuxuryHomes",
+        "#SahelInCairo",
+        "#PeacefulLivingCairo",
+        "#LuxuryApartmentsCairo",
+        "#CairoInvestment",
+        "#HighEndPropertiesCairo"
+      ],
+      "branded": [
+        "#SahelInCairo",
+        "#CairoLuxuryLiving",
+        "#EgyptianDreamHomes"
+      ],
+      "local": [
+        "#Cairo",
+        "#Giza",
+        "#Alexandria",
+        "#NorthCoastEgypt",
+        "#EgyptianRealEstate"
+      ]
+    },
+    "email_drip": [
+      {
+        "step": 1,
+        "send_after_days": 0,
+        "subject": "Find Your Serene Escape",
+        "preheader": "Discover luxury homes in Cairo",
+        "body": "Looking for a peaceful escape in Cairo? We have luxury homes with stunning garden views, starting from EGP 1,500,000. Book a tour now and experience the tranquility. Book a tour now!"
+      },
+      {
+        "step": 2,
+        "send_after_days": 3,
+        "subject": "Invest in Peace",
+        "preheader": "Luxury properties in Cairo",
+        "body": "Invest in a luxurious home in Cairo, with flexible payment plans and early delivery dates. Contact us to learn more and schedule a tour. Book a tour now!"
+      },
+      {
+        "step": 3,
+        "send_after_days": 7,
+        "subject": "Luxury Living Awaits",
+        "preheader": "Experience the best of Cairo",
+        "body": "Experience the best of Cairo with our luxury living options, featuring stunning garden views and top-notch amenities. Book a tour now and make your dream a reality. Book a tour now!"
+      },
+      {
+        "step": 4,
+        "send_after_days": 14,
+        "subject": "Last Chance",
+        "preheader": "Don't miss out",
+        "body": "Don't miss out on this opportunity to own a luxury home in Cairo. Book a tour now and take the first step towards your dream home. Book a tour now!"
+      }
+    ],
+    "whatsapp_templates": [
+      {
+        "label": "first-touch",
+        "message": "Hello! Looking for a peaceful escape in Cairo? We have luxury homes with stunning garden views, starting from EGP 1,500,000. Book a tour now and experience the tranquility. What's your preferred location?"
+      },
+      {
+        "label": "follow-up-48h",
+        "message": "Hi again! Just a reminder about our luxury homes in Cairo. We have flexible payment plans and early delivery dates. Are you interested in scheduling a tour?"
+      },
+      {
+        "label": "closing-push",
+        "message": "Last chance! Don't miss out on this opportunity to own a luxury home in Cairo. Book a tour now and take the first step towards your dream home. What do you say?"
+      }
+    ],
+    "compliance_flags": [
+      "Delivery date promise",
+      "ROI % claim"
+    ],
+    "publishing_calendar_hint": "Reels Sun/Tue/Thu 7-9pm; LinkedIn weekday mornings",
+    "primary_kpi": "CPL (Cost Per Lead)",
+    "persona_name": "Sahel Seeker",
+    "cluster_id": 1,
+    "channels": [
+      "LinkedIn",
+      "WhatsApp",
+      "YouTube"
+    ],
+    "primary_cta": "Book a tour now"
+  }
+]

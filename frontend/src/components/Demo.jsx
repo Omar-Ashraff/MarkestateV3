@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import styles from './Demo.module.css'
 import { runPipeline, getPipelineStatus, getPipelineResult, checkHealth } from '../api'
+import ContentKitsTab from './ContentKitsTab'
 
 const STEPS = [
   { key: 'ingestion',     label: 'Ingestion Agent',      desc: 'Cleans, validates & normalizes your dataset',       num: '01', icon: '⬆' },
@@ -316,12 +317,14 @@ function Results({ result }) {
   const opt           = analytics.optimised || {}
   const lift          = analytics.lift_summary || {}
 
+  const contentKits = result.content_kits || []
   const TABS = [
     { id: 'overview',   label: 'Overview' },
     { id: 'personas',   label: `Personas (${personas.length})` },
     { id: 'market',     label: 'Market Intel' },
-    { id: 'campaign',   label: 'Campaign' },
     { id: 'strategies', label: 'Strategies' },
+    { id: 'content',    label: `Content Kits (${contentKits.length})` },
+    { id: 'campaign',   label: 'Campaign' },
   ]
 
   return (
@@ -338,15 +341,31 @@ function Results({ result }) {
             </button>
           ))}
         </div>
+        <button className={styles.downloadReportBtn} onClick={() => downloadReport(result)}>
+          ⬇ Export Report
+        </button>
       </div>
 
-      {activeTab === 'overview'   && <OverviewTab   analytics={analytics} clusters={clusters} personas={personas} campaign={campaign} lift={lift} base={base} opt={opt} visualizations={visualizations} />}
+{activeTab === 'overview'   && <OverviewTab   analytics={analytics} clusters={clusters} personas={personas} campaign={campaign} lift={lift} base={base} opt={opt} visualizations={visualizations} />}
       {activeTab === 'personas'   && <PersonasTab   personas={personas} />}
       {activeTab === 'market'     && <MarketTab     market={market} personas={personas} />}
       {activeTab === 'campaign'   && <CampaignTab   schedule={schedule} priority={priority} campaign={campaign} units={units} />}
       {activeTab === 'strategies' && <StrategiesTab strategies={strategies} personas={personas} />}
+      {activeTab === 'content'    && <ContentKitsTab kits={contentKits} />}
     </div>
   )
+}
+
+function downloadReport(result) {
+  const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `markestate_report_${new Date().toISOString().slice(0,10)}.json`
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
 }
 
 /* ── Overview ─────────────────────────────────────────────────── */
@@ -730,10 +749,12 @@ function PersonasTab({ personas }) {
 
 /* ── Market Intel ──────────────────────────────────────────────── */
 function MarketTab({ market }) {
-  const chRecs      = market.channel_recommendations || {}
-  const opportunity = market.market_opportunity      || ''
-  const seasonal    = market.seasonal_insights       || ''
-  const competitors = market.competitor_insights     || []
+  const chRecs       = market.channel_recommendations || {}
+  const opportunity  = market.market_opportunity      || ''
+  const seasonal     = market.seasonal_insights       || ''
+  const competitors  = market.competitor_insights     || []
+  const pricingPos   = market.pricing_position        || ''
+  const riskFlags    = market.risk_flags              || []
 
   // demand_trends comes as {Cairo, "North Coast", overall} object or plain string
   const demandRaw     = market.demand_trends || {}
@@ -792,11 +813,29 @@ function MarketTab({ market }) {
             </ul>
           </div>
         )}
-        {!Array.isArray(competitors) && competitors && (
+       {!Array.isArray(competitors) && competitors && (
           <div className={styles.marketCard}>
             <div className={styles.marketCardIcon}>🔍</div>
             <div className={styles.marketCardTitle}>Competitor Landscape</div>
             <div className={styles.marketCardBody}>{String(competitors)}</div>
+          </div>
+        )}
+        {pricingPos && (
+          <div className={styles.marketCard}>
+            <div className={styles.marketCardIcon}>💎</div>
+            <div className={styles.marketCardTitle}>Pricing Position</div>
+            <div className={styles.marketCardBody}>{pricingPos}</div>
+          </div>
+        )}
+        {Array.isArray(riskFlags) && riskFlags.length > 0 && (
+          <div className={styles.marketCard}>
+            <div className={styles.marketCardIcon}>⚠️</div>
+            <div className={styles.marketCardTitle}>Risk Flags</div>
+            <ul className={styles.competitorList}>
+              {riskFlags.map((r, i) => (
+                <li key={i} className={styles.competitorItem}>{r}</li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

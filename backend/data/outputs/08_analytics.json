@@ -1,0 +1,55 @@
+{
+  "units_analyzed": 19759,
+  "roi": "45%",
+  "conversion_rate": "6%",
+  "revenue_forecast": "117719880",
+  "cpa": "104595",
+  "total_leads_projected": 1183,
+  "total_sales_projected": 709,
+  "campaign_weeks": 4,
+  "narrative": "Our campaign is expected to yield a significant return on investment, with a projected 45% ROI and 6% conversion rate. This will result in substantial revenue and lead volume, making it an attractive opportunity for real estate developers in Egypt.",
+  "baseline": {
+    "label": "Baseline (Manual Marketing)",
+    "units_sold": 790,
+    "revenue": 78859750,
+    "roi": 0.35,
+    "cpa": 99619,
+    "conversion_rate": 0.04,
+    "leads": 1976
+  },
+  "optimised": {
+    "label": "Optimised (MARKESTATE AI)",
+    "units_sold": 1187,
+    "revenue": 117719880,
+    "roi": 0.45,
+    "cpa": 104595,
+    "conversion_rate": 0.06,
+    "leads": 2968
+  },
+  "weekly_revenue_forecast": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "baseline": [
+      1976493,
+      3952986,
+      5929480,
+      7885975
+    ],
+    "optimised": [
+      2953849,
+      5917698,
+      8841547,
+      11771988
+    ]
+  },
+  "lift_summary": {
+    "conversion_lift": "+50%",
+    "roi_lift": "+29%",
+    "revenue_lift": "+50%",
+    "lead_volume": "1976 targeted leads"
+  }
+}

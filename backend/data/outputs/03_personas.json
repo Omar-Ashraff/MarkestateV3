@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Nile Dreamer",
+    "age_range": "25-45",
+    "income_level": "EGP 15,000 - 50,000",
+    "description": "They are young, ambitious Egyptians seeking a comfortable and secure home in the heart of Cairo, with a beautiful landscape view to match their vibrant lifestyle. They want a standard quality property that fits their budget and provides them with a sense of community and belonging.",
+    "motivations": [
+      "To own a home in a prestigious Cairo location",
+      "To provide a safe and stable environment for their family",
+      "To invest in a valuable asset that will appreciate over time"
+    ],
+    "preferred_channels": [
+      "Facebook",
+      "OLX Egypt",
+      "Albawaba Egypt"
+    ],
+    "budget_range": "EGP 200,000 - 1,500,000",
+    "key_message": "Unlock Your Dream Home in Cairo Today!",
+    "cluster_id": 0,
+    "unit_count": 18921,
+    "dominant_location": "Cairo"
+  },
+  {
+    "name": "Sahel Seeker",
+    "age_range": "40-60",
+    "income_level": "EGP 50,000 - 150,000",
+    "description": "They are established Egyptian families seeking a serene and peaceful living experience in Cairo, with a garden view that reminds them of their favorite Sahel getaways. They want a standard quality property that provides them with a sense of tranquility and relaxation, away from the city's chaos.",
+    "motivations": [
+      "to own a property that reflects their success and status",
+      "to provide a comfortable and secure home for their family",
+      "to have a peaceful retreat from their busy lives"
+    ],
+    "preferred_channels": [
+      "Facebook",
+      "Al-Ahram newspaper",
+      "ON Live TV"
+    ],
+    "budget_range": "EGP 1,500,000 - 5,000,000",
+    "key_message": "Find Your Inner Peace in the Heart of Cairo",
+    "cluster_id": 1,
+    "unit_count": 838,
+    "dominant_location": "Cairo"
+  }
+]

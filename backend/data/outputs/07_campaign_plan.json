@@ -1,0 +1,142 @@
+{
+  "phase_structure": {
+    "phase_1": "Weeks 1-2: Discover Egyptian Dreams",
+    "phase_2": "Weeks 2-3: Explore Egyptian Luxury",
+    "phase_3": "Weeks 3-4: Own Egyptian Paradise"
+  },
+  "weekly_schedule": [
+    {
+      "week": 1,
+      "theme": "Nile River Dreams",
+      "persona_focus": "Nile Dreamer",
+      "unit_ids": [
+        "U-10012",
+        "U-10013",
+        "U-10014"
+      ],
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "Google Ads"
+      ],
+      "action": "Launch social media campaign showcasing Nile View units",
+      "content_type": "Photo and video tours",
+      "budget_percentage": 25
+    },
+    {
+      "week": 2,
+      "theme": "Sahel Luxury Living",
+      "persona_focus": "Sahel Seeker",
+      "unit_ids": [
+        "U-10015",
+        "U-10016",
+        "U-10017"
+      ],
+      "channels": [
+        "LinkedIn",
+        "WhatsApp",
+        "YouTube"
+      ],
+      "action": "Share testimonials from satisfied Sahel Seeker clients",
+      "content_type": "Video reviews and interviews",
+      "budget_percentage": 30
+    },
+    {
+      "week": 3,
+      "theme": "Egyptian Lifestyle",
+      "persona_focus": "Nile Dreamer",
+      "unit_ids": [
+        "U-10018",
+        "U-10019",
+        "U-10020"
+      ],
+      "channels": [
+        "Instagram",
+        "Facebook",
+        "Google Ads"
+      ],
+      "action": "Collaborate with influencers to promote Egyptian lifestyle",
+      "content_type": "Influencer takeovers and product placements",
+      "budget_percentage": 20
+    },
+    {
+      "week": 4,
+      "theme": "Exclusive Offers",
+      "persona_focus": "Sahel Seeker",
+      "unit_ids": [
+        "U-10021",
+        "U-10022",
+        "U-10023"
+      ],
+      "channels": [
+        "LinkedIn",
+        "WhatsApp",
+        "YouTube"
+      ],
+      "action": "Offer limited-time discounts to Sahel Seeker clients",
+      "content_type": "Exclusive promotions and limited-time offers",
+      "budget_percentage": 25
+    }
+  ],
+  "priority_units": [
+    {
+      "unit_id": "U-10012",
+      "project": "Unknown",
+      "priority_score": 0.95,
+      "reason": "Nile View units are highly sought after by Nile Dreamers"
+    },
+    {
+      "unit_id": "U-10013",
+      "project": "Unknown",
+      "priority_score": 0.92,
+      "reason": "Sea View units are highly desirable for luxury living"
+    },
+    {
+      "unit_id": "U-10014",
+      "project": "Unknown",
+      "priority_score": 0.9,
+      "reason": "Open View units offer a unique and luxurious living experience"
+    },
+    {
+      "unit_id": "U-10015",
+      "project": "Unknown",
+      "priority_score": 0.88,
+      "reason": "Pool view units are highly sought after by Sahel Seekers"
+    },
+    {
+      "unit_id": "U-10016",
+      "project": "Unknown",
+      "priority_score": 0.85,
+      "reason": "Landscape view units offer a serene and natural living environment"
+    },
+    {
+      "unit_id": "U-10017",
+      "project": "Unknown",
+      "priority_score": 0.82,
+      "reason": "Main Road view units offer convenience and accessibility"
+    },
+    {
+      "unit_id": "U-10018",
+      "project": "Unknown",
+      "priority_score": 0.8,
+      "reason": "Clubhouse view units offer a unique and luxurious living experience"
+    },
+    {
+      "unit_id": "U-10019",
+      "project": "Unknown",
+      "priority_score": 0.78,
+      "reason": "Lagoon view units offer a peaceful and serene living environment"
+    }
+  ],
+  "budget_breakdown": {
+    "Instagram": 25,
+    "Facebook": 30,
+    "Google Ads": 20,
+    "LinkedIn": 5,
+    "WhatsApp": 10,
+    "YouTube": 10
+  },
+  "duration_weeks": 4,
+  "total_weeks": 4,
+  "total_units": 19759
+}

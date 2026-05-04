@@ -1,0 +1,64 @@
+[
+  {
+    "messaging_angles": {
+      "emotional": "Dream Home in Cairo",
+      "rational": "Invest in Cairo's Future",
+      "lifestyle": "Vibrant Cairo Lifestyle"
+    },
+    "channel_creatives": {
+      "Instagram": "🏠💕 Unlock Your Dream Home in Cairo Today! 🌆👉 5% down payment, EGP 200,000 - 1,500,000 📈 #CairoHomes #DreamBig #NileView",
+      "Facebook": "Are you ready to own your dream home in the heart of Cairo? 🏙️ Our properties offer a safe and stable environment for your family, with breathtaking views of the Nile. Invest in a valuable asset that will appreciate over time. Contact us now to learn more! 📲",
+      "Google Ads": "Cairo Homes for Sale 🏠 EGP 200,000 - 1,500,000. 5% down payment, secure & stable environment. Invest in Cairo's future 📈"
+    },
+    "video_script": "Imagine waking up to the stunning Nile view [0-5s], our properties offer a safe and stable environment for your family, with luxurious amenities and breathtaking views [5-20s], contact us now to unlock your dream home in Cairo today! [20-30s]",
+    "channels": [
+      "Instagram",
+      "Facebook",
+      "Google Ads"
+    ],
+    "budget_allocation": {
+      "Instagram": 30,
+      "Facebook": 40,
+      "Google Ads": 30
+    },
+    "content_pillars": [
+      "Cairo's Best Neighborhoods",
+      "Home Investment Tips",
+      "Egyptian Lifestyle"
+    ],
+    "cta": "Unlock Your Dream Home Now!",
+    "persona_name": "Nile Dreamer",
+    "cluster_id": 0
+  },
+  {
+    "messaging_angles": {
+      "emotional": "Serenity in Cairo",
+      "rational": "Invest in peace",
+      "lifestyle": "Luxury living"
+    },
+    "channel_creatives": {
+      "LinkedIn": "Escape to tranquility with our luxury properties, boasting garden views and serene ambiance, starting from EGP 1.5M",
+      "WhatsApp": "Looking for a peaceful retreat in Cairo? We have luxury properties with garden views starting from EGP 1.5M, are you interested?",
+      "YouTube": "[0-5s] Imagine waking up to serenity, [5-20s] our luxury properties offer garden views and tranquility in the heart of Cairo, [20-30s] book a tour now and find your inner peace"
+    },
+    "video_script": "[0-5s] Imagine waking up to serenity, [5-20s] our luxury properties offer garden views and tranquility in the heart of Cairo, [20-30s] book a tour now and find your inner peace",
+    "channels": [
+      "LinkedIn",
+      "WhatsApp",
+      "YouTube"
+    ],
+    "budget_allocation": {
+      "LinkedIn": 20,
+      "WhatsApp": 50,
+      "YouTube": 30
+    },
+    "content_pillars": [
+      "Luxury Living",
+      "Serenity in Cairo",
+      "Investment Opportunities"
+    ],
+    "cta": "Book a tour now",
+    "persona_name": "Sahel Seeker",
+    "cluster_id": 1
+  }
+]

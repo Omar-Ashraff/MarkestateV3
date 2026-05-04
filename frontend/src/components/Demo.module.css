@@ -963,3 +963,25 @@
   .stepCardArrow { display: none; }
   .priorityGrid  { grid-template-columns: 1fr; }
 }
+ /* ── Export Report button (top-bar) ────────────────────────────── */
+.downloadReportBtn {
+  background: rgba(196,180,154,0.06);
+  border: 1px solid rgba(196,180,154,0.18);
+  color: var(--tan);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.downloadReportBtn:hover {
+  background: rgba(123,21,53,0.15);
+  border-color: rgba(123,21,53,0.4);
+  color: var(--white);
+  transform: translateY(-1px);
+}

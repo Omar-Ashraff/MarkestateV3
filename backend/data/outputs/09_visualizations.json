@@ -1,0 +1,152 @@
+{
+  "cluster_chart": {
+    "type": "bar",
+    "title": "Unit Distribution by Cluster",
+    "labels": [
+      "Cluster 0",
+      "Cluster 1"
+    ],
+    "data": [
+      18921,
+      838
+    ],
+    "colors": [
+      "#7B1535",
+      "#C4A35A",
+      "#2B5797",
+      "#2B7A3A"
+    ],
+    "silhouette_score": 1.0,
+    "db_score": 0.0
+  },
+  "persona_chart": {
+    "type": "pie",
+    "title": "Buyer Persona Segmentation",
+    "labels": [
+      "Nile Dreamer",
+      "Sahel Seeker"
+    ],
+    "data": [
+      18921,
+      838
+    ],
+    "colors": [
+      "#7B1535",
+      "#C4A35A",
+      "#2B5797",
+      "#2B7A3A"
+    ]
+  },
+  "funnel_chart": {
+    "type": "funnel",
+    "title": "Customer Conversion Funnel (Optimised)",
+    "stages": [
+      "Market Reach",
+      "Aware",
+      "Interested",
+      "Considering",
+      "Converted"
+    ],
+    "values": [
+      11830,
+      1183,
+      532,
+      212,
+      709
+    ]
+  },
+  "revenue_chart": {
+    "type": "line",
+    "title": "Cumulative Revenue Forecast",
+    "weeks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "baseline": [
+      1976493,
+      3952986,
+      5929480,
+      7885975
+    ],
+    "optimised": [
+      2953849,
+      5917698,
+      8841547,
+      11771988
+    ],
+    "x_label": "Campaign Week",
+    "y_label": "Revenue (EGP)"
+  },
+  "channel_chart": {
+    "type": "donut",
+    "title": "Budget Allocation by Channel",
+    "labels": [
+      "Instagram",
+      "Facebook",
+      "Google Ads",
+      "LinkedIn",
+      "WhatsApp",
+      "YouTube"
+    ],
+    "data": [
+      15,
+      20,
+      15,
+      10,
+      25,
+      15
+    ],
+    "colors": [
+      "#7B1535",
+      "#C4A35A",
+      "#2B5797",
+      "#2B7A3A",
+      "#8B4513"
+    ]
+  },
+  "scenario_chart": {
+    "type": "grouped_bar",
+    "title": "Scenario Comparison: Baseline vs Optimised",
+    "categories": [
+      "Units Sold",
+      "Leads",
+      "ROI %"
+    ],
+    "baseline": [
+      790,
+      1976,
+      35
+    ],
+    "optimised": [
+      1187,
+      2968,
+      45
+    ]
+  },
+  "priority_chart": {
+    "type": "horizontal_bar",
+    "title": "Top Priority Units for Campaign",
+    "labels": [
+      "U-10012 – Unknown",
+      "U-10013 – Unknown",
+      "U-10014 – Unknown",
+      "U-10015 – Unknown",
+      "U-10016 – Unknown",
+      "U-10017 – Unknown",
+      "U-10018 – Unknown",
+      "U-10019 – Unknown"
+    ],
+    "data": [
+      95,
+      92,
+      90,
+      88,
+      85,
+      82,
+      80,
+      78
+    ]
+  }
+}

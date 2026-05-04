@@ -1,0 +1,74 @@
+{
+  "demand_trends": {
+    "Cairo": "Cairo's real estate market shows strong demand in New Cairo, Sheikh Zayed, and 6th of October, with young professionals aged 25-35 driving demand for affordable units priced EGP 800K-2.5M. The market favors 1-3 bedroom units with modern amenities and low down payments.",
+    "North Coast": "North Coast properties see 65% of annual sales in Q2-Q3, with luxury sea view units above EGP 5M targeting high-net-worth investors and families, and buyers typically aged 35-55 in the upper-income segment.",
+    "overall": "The overall market direction for the next 4-12 weeks is expected to be steady, with demand peaking in September and January for Cairo properties."
+  },
+  "competitor_insights": [
+    "Palm Hills is positioning itself as a strong brand with a diverse portfolio, offering flexible payment plans and earlier delivery dates than competitors.",
+    "SODIC is focusing on premium positioning, with a high-end brand image and luxury amenities, but may be vulnerable to competition from other luxury developers.",
+    "Emaar Misr is leveraging its international brand reputation to attract high-end buyers, but may face challenges in terms of pricing and competition from local developers."
+  ],
+  "channel_recommendations": {
+    "Nile Dreamer": {
+      "primary": "Instagram",
+      "secondary": "Facebook",
+      "tertiary": "Google Ads",
+      "rationale": "According to the evidence, Instagram delivers the highest engagement for real estate in Egypt among the 18-40 age group, with Reels generating 3x more organic reach than static posts. Additionally, Instagram and Facebook deliver 3x higher conversion than traditional channels.",
+      "content_type": "Short-form video content",
+      "estimated_cpl": "EGP 200-400",
+      "posting_cadence": "3-5 feed posts per week, with daily Stories"
+    },
+    "Sahel Seeker": {
+      "primary": "LinkedIn",
+      "secondary": "WhatsApp",
+      "tertiary": "YouTube",
+      "rationale": "As a corporate professional, Sahel Seeker is more likely to engage with thought leadership content on LinkedIn, with a sponsored InMail open rate of 35-50%. Additionally, WhatsApp marketing achieves an 85% open rate for real estate in Egypt.",
+      "content_type": "Long-form video content and thought leadership articles",
+      "estimated_cpl": "EGP 500-800",
+      "posting_cadence": "2-3 posts per week, with weekly WhatsApp broadcasts"
+    }
+  },
+  "pricing_position": "With a median EGP/sqm of 0, our portfolio is currently not benchmarked against the market. However, based on the evidence, the market favors units priced between EGP 800K-2.5M, suggesting that our portfolio may be positioned as premium or aggressive.",
+  "market_opportunity": "The biggest opportunity to act on in the next 4 weeks is to leverage the peak demand in September and January for Cairo properties, by offering flexible payment plans and earlier delivery dates to attract young professionals and families. Additionally, targeting high-net-worth investors and families with luxury sea view units above EGP 5M on the North Coast can also drive sales.",
+  "seasonal_insights": "The upcoming summer North Coast season and Cityscape Egypt exhibition in October present opportunities to drive sales and engagement, particularly for luxury sea view units and high-end properties.",
+  "risk_flags": [
+    "Supply oversupply in the Cairo market, particularly in the EGP 800K-2.5M price range, may lead to downward pressure on prices.",
+    "FX volatility may impact the purchasing power of high-net-worth investors and families, particularly those targeting luxury sea view units on the North Coast."
+  ],
+  "rag_context": {
+    "Nile Dreamer": "[Content Marketing Strategy for Real Estate]\nVideo content drives 80% more engagement than static images for real estate in Egypt. Content formats by effectiveness: property tour videos, neighborhood lifestyle, ROI/investment educational content, resident testimonials, construction progress updates. Short-form video (under 60 seconds) performs best on Instagram and TikTok. Long-form content (3-5 minutes) converts well on YouTube for investors. Virtual tours (360-degree) reduce unnecessary site visits by 60% and qualify leads better. User-generated content from existing residents builds authentic social proof. Blog posts targeting SEO keywords drive low-cost organic traffic.\n\n[Cairo Real Estate Market Overview 2025]\nCairo's real estate market shows strong demand in New Cairo, Sheikh Zayed, and 6th of October. Young professionals aged 25-35 drive demand for affordable units priced EGP 800K-2.5M. The market favors 1-3 bedroom units with modern amenities and low down payments. Instagram and Facebook deliver 3x higher conversion than traditional channels. Google Ads perform well for bottom-funnel intent-driven conversion. Demand is year-round, peaking in September and January for Cairo properties.\n\n[Instagram Marketing for Real Estate Egypt]\nInstagram delivers highest engagement for real estate in Egypt among 18-40 age group. Reels generate 3x more organic reach than static posts. Story ads have 1.5% average CTR. Best content: property tour videos, neighborhood highlights, resident testimonials. Optimal posting frequency: 3-5 feed posts per week, Stories daily. Target age group: 25-40. Cost per lead: EGP 200-400 for standard units. Influencer collaborations with lifestyle accounts (50K-500K followers) show 4x better results than paid ads for luxury units. Hashtags: #RealEstateEgypt #NewCairo #NorthCoast perform best.\n\n[Email and WhatsApp Marketing Effectiveness]\nWhatsApp marketing achieves 85% open rates for real estate in Egypt — highest of any channel. Broadcast lists are effective for warm leads; automated responses save 60% of sales team time. Email marketing: 22% average open rate, 3.5% click rate for real estate. Personalized email sequences (based on browsed unit type) convert 4x vs generic newsletters. Optimal drip campaign: Week 1 awareness, Week 2 amenities, Week 3 ROI angle, Week 4 urgency. SMS for event reminders and payment schedule notifications shows high engagement. WhatsApp voice notes from sales reps create high personal connection.",
+    "Sahel Seeker": "[Content Marketing Strategy for Real Estate]\nVideo content drives 80% more engagement than static images for real estate in Egypt. Content formats by effectiveness: property tour videos, neighborhood lifestyle, ROI/investment educational content, resident testimonials, construction progress updates. Short-form video (under 60 seconds) performs best on Instagram and TikTok. Long-form content (3-5 minutes) converts well on YouTube for investors. Virtual tours (360-degree) reduce unnecessary site visits by 60% and qualify leads better. User-generated content from existing residents builds authentic social proof. Blog posts targeting SEO keywords drive low-cost organic traffic.\n\n[Cairo Real Estate Market Overview 2025]\nCairo's real estate market shows strong demand in New Cairo, Sheikh Zayed, and 6th of October. Young professionals aged 25-35 drive demand for affordable units priced EGP 800K-2.5M. The market favors 1-3 bedroom units with modern amenities and low down payments. Instagram and Facebook deliver 3x higher conversion than traditional channels. Google Ads perform well for bottom-funnel intent-driven conversion. Demand is year-round, peaking in September and January for Cairo properties.\n\n[Instagram Marketing for Real Estate Egypt]\nInstagram delivers highest engagement for real estate in Egypt among 18-40 age group. Reels generate 3x more organic reach than static posts. Story ads have 1.5% average CTR. Best content: property tour videos, neighborhood highlights, resident testimonials. Optimal posting frequency: 3-5 feed posts per week, Stories daily. Target age group: 25-40. Cost per lead: EGP 200-400 for standard units. Influencer collaborations with lifestyle accounts (50K-500K followers) show 4x better results than paid ads for luxury units. Hashtags: #RealEstateEgypt #NewCairo #NorthCoast perform best.\n\n[Email and WhatsApp Marketing Effectiveness]\nWhatsApp marketing achieves 85% open rates for real estate in Egypt — highest of any channel. Broadcast lists are effective for warm leads; automated responses save 60% of sales team time. Email marketing: 22% average open rate, 3.5% click rate for real estate. Personalized email sequences (based on browsed unit type) convert 4x vs generic newsletters. Optimal drip campaign: Week 1 awareness, Week 2 amenities, Week 3 ROI angle, Week 4 urgency. SMS for event reminders and payment schedule notifications shows high engagement. WhatsApp voice notes from sales reps create high personal connection."
+  },
+  "sources": {
+    "knowledge_base": [
+      "Cairo Real Estate Market Overview 2025",
+      "LinkedIn Marketing for Real Estate",
+      "Real Estate Investor Profile and Behavior",
+      "Egyptian Real Estate Developer Competitive Analysis",
+      "North Coast Real Estate Trends 2025"
+    ],
+    "web_snippets": [
+      "The State of Real Estate in Egypt: Key Trends Shaping 2026",
+      "Egypt Real Estate Market 2026: Trends, Prices & Growth | Property Network",
+      "Egypt Real Estate Market Analysis (2026) - Sands Of Wealth",
+      "New Cairo & Fifth Settlement Compounds | 2026 Full Guide",
+      "Compound Tierra New Cairo Details & prices 2026",
+      "Compound Tierra New Cairo Prices 2026 - selecthouse.co"
+    ],
+    "portfolio_signals_used": [
+      "n_units",
+      "median_price_per_sqm",
+      "min_price_per_sqm",
+      "max_price_per_sqm",
+      "median_discount_pct",
+      "max_discount_pct",
+      "earliest_delivery",
+      "latest_delivery",
+      "quality_mix",
+      "location_mix",
+      "view_mix",
+      "top_competing_projects"
+    ]
+  }
+}

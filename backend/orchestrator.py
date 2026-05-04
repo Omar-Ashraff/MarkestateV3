@@ -1,10 +1,17 @@
 """
 Orchestrator
 ------------
-Coordinates all 8 agents in sequence.
+Coordinates all 9 agents in sequence.
 Accepts a status_callback(step_key, message) so the API can
 push progress updates to the polling endpoint.
 Each agent's output is also written to data/outputs/ as a separate JSON file.
+
+This file is the only existing-code edit required to integrate the new
+Market Research (RAG) and Content agents.  Two small additions:
+  1. The Content Agent now runs between Strategy and Campaign and its
+     output is forwarded to the Campaign Agent.
+  2. The Market Research (channel) agent is now passed the unit list
+     so it can compute real portfolio benchmarks.
 """
 
 import json
@@ -15,6 +22,7 @@ from agents.analytics_agent import AnalyticsAgent
 from agents.campaign_agent import CampaignAgent
 from agents.channel_agent import ChannelAgent
 from agents.clustering_agent import ClusteringAgent
+from agents.content_agent import ContentAgent
 from agents.ingestion_agent import IngestionAgent
 from agents.persona_agent import PersonaAgent
 from agents.strategy_agent import StrategyAgent
@@ -36,6 +44,7 @@ STEPS = [
     "persona",
     "channel",
     "strategy",
+    "content",
     "campaign",
     "analytics",
     "visualization",
@@ -78,44 +87,51 @@ class Orchestrator:
         notify("persona", f"Personas: {names}")
         _save_output("03_personas", personas)
 
-        # Step 4: Channel / Market research
-        notify("channel", "Retrieving market intelligence per persona...")
-        market_report = ChannelAgent().run(personas)
-        notify("channel", f"Channel strategy built for {len(personas)} personas.")
+        # Step 4: Channel / Market Research (RAG)
+        notify("channel", "Retrieving market intelligence per persona (RAG + portfolio + web)...")
+        market_report = ChannelAgent().run(personas, units=units)
+        notify("channel", f"Market research compiled for {len(personas)} personas.")
         _save_output("04_market_report", market_report)
 
-        # Step 5: Strategy + content
-        notify("strategy", "Building strategy and generating ad content...")
+        # Step 5: Strategy
+        notify("strategy", "Building strategy and channel mix...")
         strategies = StrategyAgent().run(personas, market_report)
-        notify("strategy", f"Strategy and copy ready for {len(strategies)} personas.")
+        notify("strategy", f"Strategy ready for {len(strategies)} personas.")
         _save_output("05_strategies", strategies)
 
-        # Step 6: Campaign plan
+        # Step 6: Content (NEW)
+        notify("content", "Generating production-ready content kits per persona...")
+        content_kits = ContentAgent().run(strategies, personas, market_report, units)
+        notify("content", f"Content kits generated for {len(content_kits)} personas.")
+        _save_output("06_content_kits", content_kits)
+
+        # Step 7: Campaign plan
         notify("campaign", f"Building {weeks}-week campaign plan...")
         campaign_plan = CampaignAgent().run(strategies, units, weeks)
         notify("campaign", f"{weeks}-week plan created — {len(units)} units scheduled.")
-        _save_output("06_campaign_plan", campaign_plan)
+        _save_output("07_campaign_plan", campaign_plan)
 
-        # Step 7: Analytics
+        # Step 8: Analytics
         notify("analytics", "Projecting ROI, revenue, and conversion rates...")
         analytics = AnalyticsAgent().run(campaign_plan, units)
         roi = analytics.get("roi", "—")
         notify("analytics", f"Projected ROI: {roi} | Conversion: {analytics.get('conversion_rate', '—')}")
-        _save_output("07_analytics", analytics)
+        _save_output("08_analytics", analytics)
 
-        # Step 8: Visualisation data
+        # Step 9: Visualisation data
         notify("visualization", "Preparing chart data for dashboard...")
         result = {
             "clusters":      clusters,
             "personas":      personas,
             "market_report": market_report,
             "strategies":    strategies,
+            "content_kits":  content_kits,
             "campaign_plan": campaign_plan,
             "analytics":     analytics,
         }
         viz_data = VisualizationAgent().run(result)
         result["visualizations"] = viz_data
-        _save_output("08_visualizations", viz_data)
+        _save_output("09_visualizations", viz_data)
         notify("visualization", "Dashboard data ready.")
 
         return result
@@ -130,4 +146,3 @@ if __name__ == "__main__":
     import json
     with open("backend/data/orchestrator_output.json", "w") as f:
         json.dump(result, f, indent=2)
-    

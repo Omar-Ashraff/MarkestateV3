@@ -13,11 +13,11 @@ from pydantic import BaseModel
 from orchestrator import Orchestrator
 from agents import (
     IngestionAgent, ClusteringAgent, PersonaAgent,
-    ChannelAgent, StrategyAgent, CampaignAgent, AnalyticsAgent,
+    ChannelAgent, StrategyAgent, ContentAgent, CampaignAgent, AnalyticsAgent,
 )
 
 
-app = FastAPI(title="MARKESTATE API", version="1.0.0")
+app = FastAPI(title="MARKESTATE API", version="1.1.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -37,7 +37,7 @@ jobs: dict[str, dict[str, Any]] = {}
 
 STEP_KEYS = [
     "ingestion", "clustering", "persona",
-    "channel", "strategy", "campaign", "analytics", "visualization",
+    "channel", "strategy", "content", "campaign", "analytics", "visualization",
 ]
 
 # Health
@@ -146,11 +146,12 @@ def agent_persona(body: PersonaRequest):
 
 class ChannelRequest(BaseModel):
     personas: list
+    units: Optional[list] = None
     location: Optional[str] = "Cairo"
 
 @app.post("/agents/channel")
 def agent_channel(body: ChannelRequest):
-    report = ChannelAgent().run(body.personas)
+    report = ChannelAgent().run(body.personas, units=body.units)
     return report
 
 
@@ -162,6 +163,23 @@ class StrategyRequest(BaseModel):
 def agent_strategy(body: StrategyRequest):
     strategies = StrategyAgent().run(body.personas, body.market_report)
     return {"strategies": strategies}
+
+
+class ContentRequest(BaseModel):
+    strategies: list
+    personas: list
+    market_report: Optional[dict] = None
+    units: Optional[list] = None
+
+@app.post("/agents/content")
+def agent_content(body: ContentRequest):
+    kits = ContentAgent().run(
+        body.strategies,
+        body.personas,
+        body.market_report,
+        body.units,
+    )
+    return {"content_kits": kits}
 
 
 class CampaignRequest(BaseModel):
